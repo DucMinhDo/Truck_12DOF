@@ -1,6 +1,6 @@
 %% CasADi-only dynamic planning. Run in base workspace.
 root=fileparts(mfilename('fullpath')); addpath(root,fullfile(root,'casadi_circular_curve_planner'));
-clear ref12 ref; % Never retain a reference from an earlier failed run.
+clear ref12 ref18 ref; % Never retain a reference from an earlier failed run.
 if ~exist('road_condition','var'), road_condition=1; end % dry road default
 validateattributes(road_condition,{'numeric'},{'scalar','real','finite','>=',1,'<=',4});
 sim_para;
@@ -22,14 +22,9 @@ road=buildCircularRoad(P.road);
 result=solveTruck12DynamicOCP(P,road);
 plotTruck12DynamicResults(result,P,road);
 if result.feasible
-    X=result.X; DX=result.DX; t=result.t(:); psi=X(6,:)'; vx=X(1,:)'; vy=X(2,:)';
-    % Rotate and translate the local plan to the original initial pose.
-    theta=Sim.Ini_Yaw-psi(1); psi=psi+theta; xy=[cos(theta),-sin(theta);sin(theta),cos(theta)]*[X(8,:)-X(8,1);X(7,:)-X(7,1)];
-    Y=Sim.Ini_Y+xy(2,:)'; dY=vx.*sin(psi)+vy.*cos(psi);
-    kappa=(X(3,:)'+(vx.*DX(2,:)'-vy.*DX(1,:)')./max(vx.^2+vy.^2,1e-12))./sqrt(vx.^2+vy.^2);
-    D=[vx,DX(1,:)',Y,dY,psi,X(3,:)',DX(3,:)',X(5,:)',X(4,:)',DX(4,:)',kappa,P.mu*ones(size(t))];
-    assert(all(isfinite(D(:))) && all(diff(t)>0),'Invalid dynamic reference.');
-    ref12=timeseries(D,t,'Name','ref12'); ref=ref12; save('Hy12DOF_Casadi_results.mat','result','P','road','ref12');
+    [ref18,ref12]=exportHyReference(result,P,Sim);
+    ref=ref18;
+    save('Hy12DOF_Casadi_results.mat','result','P','road','ref12','ref18');
 else
     save('Hy12DOF_Casadi_debug.mat','result','P','road'); warning('No reference exported: solver failed or sampled constraints violated.');
 end

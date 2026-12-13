@@ -4,7 +4,10 @@ function [refBest, report] = optimizeHySimulink(ref0,info,kin,cfg,road,Sim,o)
 % transcription of the Simulink plant is claimed. fmincon uses finite differences.
 assert(exist('fmincon','file')==2,'Optimization Toolbox (fmincon) required.');
 validateattributes(o.limit,{'numeric'},{'scalar','positive','finite'});
-mdl = 'Truck12DOF_Sim';
+mdl = 'Truck12DOF_Sim_DLC';
+T = evalin('base','Tractor');
+S = evalin('base','Trailer');
+Wheels = evalin('base','Wheel');
 load_system(mdl);
 % Actual plant (not Model Predictor): fifth wheel output 3 is Hy in N.
 plant = [mdl '/Vehicle Dynamic Model'];
@@ -26,8 +29,8 @@ end
 set_param(mdl,'InitFcn','');
 % Reference block in integrated model reads ref12; do not edit saved SLX.
 b = find_system([mdl '/Reference & Scenarios'],'LookUnderMasks','all','BlockType','FromWorkspace');
-assert(numel(b)==1 && strcmp(get_param(b{1},'VariableName'),'ref12'), ...
-    'Use Truck12DOF_Circular_Integrated model with From Workspace = ref12.');
+assert(all(ismember({'ref12','ref18'},get_param(b,'VariableName'))), ...
+    'Expected both controller and state references.');
 t0 = ref0.Time(:); D0 = ref0.Data;
 assert(size(D0,2)==12 && numel(t0)==size(D0,1),'Expected N-by-12 reference.');
 % Dense reference grid for smooth time reparameterization.
@@ -89,7 +92,9 @@ figure('Name','Actual tractor CG'); plot(base.X(:,8),base.X(:,7),'--',best.X(:,8
         rr = timeseries(B,t,'Name','ref12');
         in = Simulink.SimulationInput(mdl);
         in = in.setVariable('ref12',rr);
-        in = in.setVariable('ref',rr);
+        stateRef = truckStateReference(t,B,Xref,cfg.vehicle.Lrt*B(:,6),delta0,T,S,Wheels);
+        in = in.setVariable('ref18',stateRef);
+        in = in.setVariable('ref',stateRef);
         in = in.setModelParameter('StopTime',num2str(t(end),17), ...
             'SignalLogging','on','SignalLoggingName','logsHyOpt','ReturnWorkspaceOutputs','on');
         so = sim(in);
@@ -118,7 +123,7 @@ figure('Name','Actual tractor CG'); plot(base.X(:,8),base.X(:,7),'--',best.X(:,8
              max(B(:,2))-cfg.bounds.accelMax; -min(B(:,2))-cfg.bounds.decelMax; ...
              max(abs(a.*deltaRate0))/cfg.bounds.steerRateMax-1];
         J = t(end)/t0(end) + 0.15*mean((a-1).^2)+0.05*sum(diff([1;zv(:);1]).^2);
-        e = struct('ref',rr,'tHy',th,'Hy',hy,'tX',tx,'X',x,'peakHy',peak, ...
+        e = struct('ref',stateRef,'ref12',rr,'tHy',th,'Hy',hy,'tX',tx,'X',x,'peakHy',peak, ...
             'peakGamma',gp,'c',c,'J',J,'duration',t(end));
         cacheZ=zv; cache=e;
         fprintf('T=%.2f s, peak |Hy|=%.1f N, gamma=%.2f deg, max c=%.3g\n',t(end),peak,rad2deg(gp),max(c));

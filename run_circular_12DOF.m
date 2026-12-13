@@ -47,7 +47,9 @@ if diagnostics.maxArticulationDeg < 15 || diagnostics.maxArticulationDeg > 20
         'Planned peak is outside 15-20 deg. Adjust target radius or arc length and replan.');
 end
 [ref12,referenceInfo] = exportTruck12Reference(result,cfg,Sim,mu_road);
-ref = ref12; % compatibility with other scripts
+ref18 = truckStateReference(ref12.Time,ref12.Data,referenceInfo.Xcg, ...
+    referenceInfo.vyKinematic,referenceInfo.delta,Tractor,Trailer,Wheel);
+ref = ref18;
 plotPlanningResults(result,cfg,road);
 % load_system('Truck12DOF_Sim');
 % set_param('Truck12DOF_Sim','SimulationCommand','update');

@@ -40,7 +40,9 @@ fprintf('Maximum speed               : %.3f m/s\n', diagnostics.maxSpeed);
 fprintf('Maximum road-envelope use   : %.1f %%\n', 100*diagnostics.maxRoadUsageRatio);
 
 [ref12, referenceInfo] = exportTruck12Reference(result,cfg,Sim,mu_road);
-ref = ref12;
+ref18 = truckStateReference(ref12.Time,ref12.Data,referenceInfo.Xcg, ...
+    referenceInfo.vyKinematic,referenceInfo.delta,Tractor,Trailer,Wheel);
+ref = ref18;
 plotPlanningResults(result, cfg, road);
 
 % Dedicated plots for longitudinal speed, longitudinal acceleration,
