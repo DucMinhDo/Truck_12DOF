@@ -118,9 +118,9 @@ Ctrl.diagDisplay0   = 0;
 %% MODULE 03 - MOTION CONTROL
 
 % Vehicle
-Motion.m = 5760 + 6640;
-Motion.L = 1.305130208 + 2.194869792;
-Motion.Rf = 0.51;
+Motion.m = Tractor.M + Trailer.M;
+Motion.L = Tractor.Lf + Tractor.Lr;
+Motion.Rf = Wheel.Rf;
 
 % Longitudinal SMC - DLC7
 Motion.Long.kv = 1.80;
@@ -128,7 +128,7 @@ Motion.Long.Kv = 0.30;
 Motion.Long.phi = 0.50;
 Motion.Long.axPosMax = 1.65;
 Motion.Long.axNegMax = 1.80;
-Motion.Long.FdriveMax = 20000/0.51;
+Motion.Long.FdriveMax = Alloc.Fdrive_cap;
 Motion.Long.Fx_req_neg_max = 15000.0;
 Motion.Long.modelDeltaMax = 4800;
 % Path SMC
@@ -199,3 +199,61 @@ ESO.z0(1:2:9) = [
     Sim.Ini_pt
     Sim.Ini_ps
 ];
+
+%% Scenario 12 optimizer settings
+PlannerDefaults.casadiPath = 'F:\Apps\Casadi'; % Set if CasADi is not already on the MATLAB path.
+PlannerDefaults.hyMax = 3000;% |Hy| in tractor coordinates [N], requested limit.
+PlannerDefaults.hyOnly = true;
+PlannerDefaults.rk4MaxStep = 0.01;
+PlannerDefaults.minIntervals = 150;
+PlannerDefaults.targetInterval = 0.15;
+PlannerDefaults.vReference = Sim.Ini_V;
+PlannerDefaults.vMin = 1.5;
+PlannerDefaults.vMax = max(8, 1.5*Sim.Ini_V);
+PlannerDefaults.deltaMax = Motion.Steer.deltaMax;
+PlannerDefaults.steerRateMax = 15*pi/180;
+PlannerDefaults.gammaMax = 45*pi/180;
+PlannerDefaults.driveMax = Alloc.Tdrive_max; % Total front-axle drive torque [Nm], as plant wired.
+PlannerDefaults.brakeMax = Alloc.Tb_max; % Each of six modeled wheel groups [Nm].
+PlannerDefaults.initialDelta = 0;
+PlannerDefaults.road.radius = 30;
+PlannerDefaults.road.transitionLength = 25;
+PlannerDefaults.road.turnAngle = pi/2;
+PlannerDefaults.road.turnDirection = 1;
+PlannerDefaults.road.entryLength = max(18, 3*Sim.Ini_V);
+% Empty: extend the exit straight to cover the whole requested horizon
+% at nominal progress. No frozen endpoint or unplanned extrapolation.
+PlannerDefaults.road.exitLength = 30;
+PlannerDefaults.road.minimumExitLength = 18;
+PlannerDefaults.road.laneWidth = 4*Body.tractorWidth;
+PlannerDefaults.road.startMargin = 5;
+PlannerDefaults.road.endMargin = 5;
+PlannerDefaults.road.safetyMargin = 0.15;
+% Body-envelope dimensions are planning assumptions, not tire tracks.
+PlannerDefaults.body = Body;
+PlannerDefaults.weights.rearLateral = 18;
+PlannerDefaults.weights.rearLongitudinal = 0.25;
+PlannerDefaults.weights.frontLateral = 6;
+PlannerDefaults.weights.trailerLateral = 28;
+PlannerDefaults.weights.tractorHeading = 8;
+PlannerDefaults.weights.trailerHeading = 14;
+PlannerDefaults.weights.speed = 0.8;
+PlannerDefaults.weights.steering = 0.8;
+PlannerDefaults.weights.articulation = 1;
+PlannerDefaults.weights.steeringRate = 18;
+PlannerDefaults.weights.torque = 0.25; % On torques normalized by actuator limits.
+PlannerDefaults.weights.torqueRate = 0.05;
+% No terminal penalty: terminal pose/speed/steering are hard constraints.
+PlannerDefaults.solver.maxIter = 2500;
+PlannerDefaults.solver.tolerance = 1e-6;
+PlannerDefaults.solver.acceptableTolerance = 1e-4;
+PlannerDefaults.solver.printLevel = 5;
+PlannerDefaults.exportHyTolerance = 1; % Numerical tolerance [N] at exported samples.
+PlannerDefaults.stateScale = [10;2;0.5;0.5;0.5;1;50;50;repmat(30,6,1);0.1;0.5;0.1;0.5;0.5];
+PlannerDefaults.solver.hessianDamping = 0.02;
+PlannerDefaults.solver.debugTolerance = 1e-4;
+PlannerDefaults.exportBatchSize = 256;
+
+PlannerDefaults.curvatureSpeedSquaredFloor = 1e-12;
+% Optional per-run overrides passed to planTruck12Circular.
+Ctrl.Planner12 = struct();

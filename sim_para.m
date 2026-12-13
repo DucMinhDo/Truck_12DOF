@@ -138,3 +138,24 @@ Sim.q0 = [Sim.Ini_V; Sim.Ini_vy; Sim.Ini_rt; Sim.Ini_rs; ...
     Sim.Ini_drt; Sim.Ini_drs; ...
     Sim.Ini_phi_t; Sim.Ini_pt; Sim.Ini_dpt; ...
     Sim.Ini_phi_s; Sim.Ini_ps; Sim.Ini_dps];
+
+%% Body envelope for path planning [m]
+Body.tractorWidth = 2.438;   % [m] Chiều rộng đầu kéo
+Body.trailerWidth = 2.438;   % [m] Chiều rộng sơ-mi rơ-moóc
+Body.frontOverhang = 0.9;
+Body.tractorRearOverhang = 0.7;
+Body.trailerFrontOverhang = 0.7636; % [m] Kingpin đến mép trước khung
+Body.trailerRearOverhang  = 4.1138; % [m] Tâm trục bánh đến mép sau khung
+
+%% Per-tire force tables and optimizer tire-model limits
+tire.Fz = [0 7357.5 14715 29430 44145 58860];
+tire.Qdelta = [0 2276.6 4390.6 8130.8 11220.5 13822.4];
+tire.Qalpha = [0 1253.8 2418 4477.9 6179.4 7612.3];
+tire.referenceSlip = 0.025;
+tire.referenceAngle = pi/180;
+tire.slipMin = -0.95;
+tire.slipMax = 5;
+tire.denominatorMin = 0.05;
+tire.forceSquaredFloor = 1e-16;
+Sim.minAxleLoadFraction = 0.02;
+Resistance.stopSpeed = 1e-4;
