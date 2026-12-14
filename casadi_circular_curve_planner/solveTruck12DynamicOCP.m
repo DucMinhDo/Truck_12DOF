@@ -4,7 +4,7 @@ import casadi.*
 F=truck12DynamicsCasadi(P); N=P.N; o=Opti();
 sc=[5;2;.5;.5;.5;2;50;50;repmat(10,6,1);.1;.5;.1;.5;.3]; us=[P.rateMax;P.driveMax;repmat(P.brakeMax,6,1);12000];
 Z=o.variable(19,N+1); V=o.variable(9,N+1); X=diag(sc)*Z; U=diag(us)*V;
-Tf=o.variable(); bound(o,road.totalLength/P.vMax,Tf,road.totalLength/P.vMin); h=Tf/N;
+Tf=o.variable(); o.subject_to(Tf>=0); h=Tf/N;
 T=P.Tractor; S=P.Trailer; W=P.Wheel;
 % Rear axle begins at road start; CG is ahead by Lr.
 x0=zeros(19,1); x0(1)=P.vRef; x0(8)=-road.entryLength+T.Lr; x0(9:14)=P.vRef./[W.Rf;W.Rf;W.Rr;W.Rr;W.Rs;W.Rs];
@@ -38,9 +38,9 @@ end
 sg=linspace(0,road.totalLength,N+1); [xx,yy,pp,kk]=circularRoadReference(sg,road); guess=repmat(x0,1,N+1); guess(6,:)=pp; guess(8,:)=xx+T.Lr*cos(pp); guess(7,:)=yy+T.Lr*sin(pp); guess(3,:)=P.vRef*kk; guess(4,:)=guess(3,:); guess(5,:)=atan((S.Lr-T.Lr+T.Lw)*kk); guess(19,:)=atan((T.Lf+T.Lr)*kk); guess(:,1)=x0;
 o.set_initial(Z,guess./sc); o.set_initial(V,0); o.set_initial(q,sg); o.set_initial(Tf,road.totalLength/P.vRef);
 % Regularize around the geometric guess in scaled state/control coordinates.
-% This smooth objective gives a feasible dynamic trajectory while all physical
-% and road constraints remain hard. Station and maneuver time stay free.
-o.minimize(sumsqr(Z-guess./sc)+.1*sumsqr(V)+sumsqr((q-sg)/10)+.01*(Tf-road.totalLength/P.vRef)^2);
+% The distinct endpoint poses and dynamics exclude Tf=0. The nominal
+% travel time only initializes Tf and does not enter the cost.
+o.minimize(sumsqr(Z-guess./sc)+.1*sumsqr(V)+sumsqr((q-sg)/10));
 o.solver('ipopt',struct('expand',false),struct('max_iter',2500,'tol',1e-6,'acceptable_tol',1e-4,'hessian_approximation','exact'));
 ok=false; msg=''; try sol=o.solve(); ok=true; catch ME, sol=o.debug; msg=ME.message; warning('%s',msg); end
 result.maxConstraintViolation=Inf;
