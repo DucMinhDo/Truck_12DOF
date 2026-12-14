@@ -2,6 +2,7 @@
 root = fileparts(mfilename('fullpath'));
 addpath(root,fullfile(root,'casadi_circular_curve_planner'));
 assert(exist('sim_para','file')==2,'Missing original truck 12DOF sim_para.m.');
+if ~exist('road_condition','var'), road_condition = 1; end
 sim_para;
 assert(exist('Tractor','var')==1 && exist('Trailer','var')==1 && exist('Body','var')==1, ...
     'Wrong sim_para.m: use the original truck 12DOF parameters, not MVC27.');
@@ -35,7 +36,7 @@ PlannerDefaults.vMax = 4.5;
 fprintf('Target radius %.3f m, nominal steering %.3f deg\n', ...
     Rtarget, rad2deg(atan(Lt/Rtarget)));
 assert(exist('mu_road','var')==1,'Set mu_road in your truck parameter script.');
-scenario_id = 12;
+scenario_id = 13;
 cfg = defaultPlannerParameters();
 if ~isempty(cfg.casadiPath), addpath(cfg.casadiPath); end
 checkCasadiInstallation();
@@ -50,6 +51,7 @@ end
 ref18 = truckStateReference(ref12.Time,ref12.Data,referenceInfo.Xcg, ...
     referenceInfo.vyKinematic,referenceInfo.delta,Tractor,Trailer,Wheel);
 ref = ref18;
+save(fullfile(root,'Circular12DOF_results.mat'),'ref12','ref18');
 plotPlanningResults(result,cfg,road);
 % load_system('Truck12DOF_Sim');
 % set_param('Truck12DOF_Sim','SimulationCommand','update');

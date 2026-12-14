@@ -24,7 +24,7 @@ plotTruck12DynamicResults(result,P,road);
 if result.feasible
     [ref18,ref12]=exportHyReference(result,P,Sim);
     ref=ref18;
-    save('Hy12DOF_Casadi_results.mat','result','P','road','ref12','ref18');
+    save(fullfile(root,'Hy12DOF_Casadi_results.mat'),'result','P','road','ref12','ref18');
 else
     save('Hy12DOF_Casadi_debug.mat','result','P','road'); warning('No reference exported: solver failed or sampled constraints violated.');
 end

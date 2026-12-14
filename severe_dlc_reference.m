@@ -1,14 +1,15 @@
-function [v,ax,Y,dY,psi,rt,kappa] = severe_dlc_reference(t,speed_case,mu)
+function [v,ax,Y,dY,psi,rt,kappa] = severe_dlc_reference(t,speed_case,mu,dlc)
 %#codegen
-laneShift=3.50;   % m, 1 lane change
-Lchange=42.0;   % m, each transition (42 m)
-Lgap=12.0;        % m, straight connector
-Tacc=5.0;         % s, smooth acceleration/deceleration first
-Tsettle=0.8;      % s, straight before the first lateral movement
-vStart=12.0;      % m/s, MUST match initial TruckSim and plant
-
-vLevels=[13.0,14.5,16.0,17.5]; % speed_case 1..4 (m/s)
-icase=min(max(round(speed_case),1),4);
+if nargin < 4 || isempty(dlc)
+    % Legacy callers without a scenario configuration.
+    laneShift=3.5; Lchange=42; Lgap=12; Tacc=5; Tsettle=0.8;
+    vStart=12; vLevels=[13 14.5 16 17.5];
+else
+    laneShift=dlc.laneShift; Lchange=dlc.Lchange; Lgap=dlc.Lgap;
+    Tacc=dlc.Tacc; Tsettle=dlc.Tsettle;
+    vStart=dlc.vStart; vLevels=dlc.vLevels;
+end
+icase=min(max(round(speed_case),1),numel(vLevels));
 vRequested=vLevels(icase);
 
 % The closed-loop tracking test is invalid when tire friction is exceeded.

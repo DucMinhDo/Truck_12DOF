@@ -1,0 +1,18 @@
+SIMFILE
+FILEBASE D:\Programs\Git\Truck_12DOF\test_open_loop\openloop
+INPUT D:\Programs\Git\Truck_12DOF\test_open_loop\openloop.par
+ECHO D:\Programs\Git\Truck_12DOF\test_open_loop\openloop_echo.par
+FINAL D:\Programs\Git\Truck_12DOF\test_open_loop\openloop_end.par
+LOGFILE D:\Programs\Git\Truck_12DOF\test_open_loop\openloop_log.txt
+ERDFILE D:\Programs\Git\Truck_12DOF\test_open_loop\openloop.erd
+ANIFILE D:\Programs\Git\Truck_12DOF\test_open_loop\openloop_anim.par
+PROGDIR C:\Program Files (x86)\TruckSim2016.1_Prog\
+RESOURCEDIR C:\Program Files (x86)\TruckSim2016.1_Prog\Resources\
+DATADIR C:\Program Files (x86)\TruckSim2016.1_Data\
+PRODUCT_ID TruckSim
+PRODUCT_VER 2016.1
+VEHICLE_CODE s_s__s
+EXT_MODEL_STEP 0.0010
+PORTS_IMP 1,10
+PORTS_EXP 1,62
+END
