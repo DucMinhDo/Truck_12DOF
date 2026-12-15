@@ -1,15 +1,15 @@
 SIMFILE
-FILEBASE C:\Program Files (x86)\TruckSim2016.1_Data\Runs\Run_fc6a5c6d-a590-4df3-a8ec-67eb407b16c2
-INPUT C:\Program Files (x86)\TruckSim2016.1_Data\Runs\Run_fc6a5c6d-a590-4df3-a8ec-67eb407b16c2_all.par
-ECHO C:\Program Files (x86)\TruckSim2016.1_Data\Runs\Run_fc6a5c6d-a590-4df3-a8ec-67eb407b16c2_echo.par
-FINAL C:\Program Files (x86)\TruckSim2016.1_Data\Runs\Run_fc6a5c6d-a590-4df3-a8ec-67eb407b16c2_end.par
-LOGFILE C:\Program Files (x86)\TruckSim2016.1_Data\Runs\Run_fc6a5c6d-a590-4df3-a8ec-67eb407b16c2_log.txt
-ERDFILE C:\Program Files (x86)\TruckSim2016.1_Data\Runs\Run_fc6a5c6d-a590-4df3-a8ec-67eb407b16c2.erd
-ANIFILE C:\Program Files (x86)\TruckSim2016.1_Data\runs\animator.par
+FILEBASE D:\Code\MATLAB\Truck\roll_model_v2-main\roll_v2\Runs\Run_fc6a5c6d-a590-4df3-a8ec-67eb407b16c2
+INPUT D:\Code\MATLAB\Truck\roll_model_v2-main\roll_v2\Runs\Run_fc6a5c6d-a590-4df3-a8ec-67eb407b16c2_all.par
+ECHO D:\Code\MATLAB\Truck\roll_model_v2-main\roll_v2\Runs\Run_fc6a5c6d-a590-4df3-a8ec-67eb407b16c2_echo.par
+FINAL D:\Code\MATLAB\Truck\roll_model_v2-main\roll_v2\Runs\Run_fc6a5c6d-a590-4df3-a8ec-67eb407b16c2_end.par
+LOGFILE D:\Code\MATLAB\Truck\roll_model_v2-main\roll_v2\Runs\Run_fc6a5c6d-a590-4df3-a8ec-67eb407b16c2_log.txt
+ERDFILE D:\Code\MATLAB\Truck\roll_model_v2-main\roll_v2\Runs\Run_fc6a5c6d-a590-4df3-a8ec-67eb407b16c2.erd
+ANIFILE D:\Code\MATLAB\Truck\roll_model_v2-main\roll_v2\runs\animator.par
 PROGDIR C:\Program Files (x86)\TruckSim2016.1_Prog\
 RESOURCEDIR C:\Program Files (x86)\TruckSim2016.1_Prog\Resources\
-DATADIR C:\Program Files (x86)\TruckSim2016.1_Data\
-GUI_REFRESH_V TruckSim_RefreshEvent_20956
+DATADIR D:\Code\MATLAB\Truck\roll_model_v2-main\roll_v2\
+GUI_REFRESH_V TruckSim_RefreshEvent_20888
 PRODUCT_ID TruckSim
 PRODUCT_VER 2016.1
 VEHICLE_CODE s_s__s

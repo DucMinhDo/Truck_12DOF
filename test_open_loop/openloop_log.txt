@@ -1,9 +1,9 @@
-Run made by TruckSim 2016.1 at 00:09 on December 15, 2026.
+Run made by TruckSim 2016.1 at 15:23 on December 15, 2026.
 Vehicle-suspension arrangement: s_s__s
 Started with simfile: openloop.sim
 
-Include PARSFILE "D:\Programs\Git\Truck_12DOF\test_open_loop\openloop.par"
-Include PARSFILE "C:\Program Files (x86)\TruckSim2016.1_Data\Runs\Run_fc6a5c6d-a590-4df3-a8ec-67eb407b16c2_all.par"
+Include PARSFILE "D:\Code\MATLAB\Truck\Truck_12DOF\test_open_loop\openloop.par"
+Include PARSFILE "C:\Users\Public\Documents\TruckSim2016.1_Data\Runs\Run_fc6a5c6d-a590-4df3-a8ec-67eb407b16c2_all.par"
 Used Dataset: I/O Channels: Import; wind
 Used Dataset: I/O Channels: Export; wind
 Used Dataset: Models: Simulink; wind
@@ -498,7 +498,7 @@ Used Dataset: Plot: Setup; { Tire Forces } Lateral Forces (Right Side)
  7DOF <Handling and Stability Tests>
 Used Dataset: TruckSim Run Control; { Handling and Stability Tests } 7DOF
 
-Time to read input = 0.008
+Time to read input = 0.022
 Function F_JNC_STOP_TABLE(1,1,2) extrapolated (out of range LOW) for X = 9.73083 mm at T = 0
 Function F_REB_STOP_TABLE(1,1,2) extrapolated (out of range HIGH) for X = 9.73083 mm at T = 0
 Function F_JNC_STOP_TABLE(1,1,1) extrapolated (out of range LOW) for X = 9.73083 mm at T = 0
@@ -512,10 +512,10 @@ Function F_REB_STOP_TABLE(2,1,2) extrapolated (out of range HIGH) for X = -6.938
 Function F_JNC_STOP_TABLE(2,1,1) extrapolated (out of range LOW) for X = -6.93889e-015 mm at T = 0
 Function F_REB_STOP_TABLE(2,1,1) extrapolated (out of range HIGH) for X = -6.93889e-015 mm at T = 0
 
-Run started: ERD output file = D:\Programs\Git\Truck_12DOF\test_open_loop\openloop.bin
+Run started: ERD output file = D:\Code\MATLAB\Truck\Truck_12DOF\test_open_loop\openloop.bin
 Function MENGINE_CARPET extrapolated (out of range LOW) for X = 0 rpm at T = 0.0005
 
 Run stopped at t = 30. Stop time reached.
 
-Computational efficiency: RTIME = 0.420033 sec/sim. sec
+Computational efficiency: RTIME = 1.3936 sec/sim. sec
 
