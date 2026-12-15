@@ -1,10 +1,12 @@
-
+﻿
 %% Open-loop TruckSim / Truck 12DOF. Chạy từ MATLAB base workspace.
 close all;clc;
 road_condition = 1;           % Mặt đường 12DOF, chọn tương ứng với TruckSim
 stopTime = 30;               % s
 folder = fileparts(mfilename('fullpath'));
-addpath(folder,fileparts(folder),'C:\Program Files (x86)\TruckSim2016.1_Prog\Programs\solvers\Matlab84+');
+addpath(folder,fileparts(folder));
+solver = change_path();
+addpath(solver);
 run(fullfile(folder,'sim_para.m'));
 
 %% Tín hiệu điều khiển do MATLAB Function1 trong mô hình tạo.

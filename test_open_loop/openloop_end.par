@@ -8,7 +8,7 @@ DATASET_TITLE 7DOF
 CATEGORY Handling and Stability Tests
 TITLE 7DOF <Handling and Stability Tests>
 
-! This run was made 15:23 on December 15, 2026.
+! This run was made 23:02 on December 15, 2026.
 
 !------------------------------------------------------------------------------------
 ! SYSTEM PARAMETERS (SIMULATION AND MODEL OPTIONS)
@@ -84,7 +84,7 @@ OPT_VS_FILETYPE     3 ! Type of output file: 3 -> 32-bit ERD & RT, 1-> 64-bit VS
                       ! 2-> 32-bit VS, 0 -> no output file
 OPT_WRITE           1 ; - ! [D] Write outputs when T > TSTART_WRITE? 1 -> write, 0
                       ! -> don't write; change this using VS Commands or Events
-! RTIME        1.3936 ; - ! CALC -- Computational efficiency (sec/sim. sec)
+! RTIME  0.8836333333 ; - ! CALC -- Computational efficiency (sec/sim. sec)
 R_GRAVITY           1 ; - ! [D] Scale factor applied to acceleration of gravity [I]
 TSTART             30 ; s ! Starting time for the simulation clock
 TSTART_T_EVENT      0 ; s ! [D] Event clock reset time: T_EVENT = T - TSTART_T_EVENT
@@ -6373,13 +6373,13 @@ SV_CONTACT_ID_R2O   1 ; - ! Road surface ID for tire contact
 SV_CONTACT_ID_R3I   1 ; - ! Road surface ID for tire contact
 SV_CONTACT_ID_R3O   1 ; - ! Road surface ID for tire contact
 SV_CONTACT_STA_L1I 590.2208544 ; m ! Road path station for tire contact
-SV_CONTACT_STA_L1O  0 ; m ! Road path station for tire contact
+SV_CONTACT_STA_L1O 3.537350901e-005 ; m ! Road path station for tire contact
 SV_CONTACT_STA_L2I 586.9033092 ; m ! Road path station for tire contact
 SV_CONTACT_STA_L2O 586.8226776 ; m ! Road path station for tire contact
 SV_CONTACT_STA_L3I 579.4139431 ; m ! Road path station for tire contact
 SV_CONTACT_STA_L3O 579.3337579 ; m ! Road path station for tire contact
 SV_CONTACT_STA_R1I 590.7488653 ; m ! Road path station for tire contact
-SV_CONTACT_STA_R1O  0 ; m ! Road path station for tire contact
+SV_CONTACT_STA_R1O 3.537350901e-005 ; m ! Road path station for tire contact
 SV_CONTACT_STA_R2I 587.3072477 ; m ! Road path station for tire contact
 SV_CONTACT_STA_R2O 587.3878793 ; m ! Road path station for tire contact
 SV_CONTACT_STA_R3I 579.8156447 ; m ! Road path station for tire contact
