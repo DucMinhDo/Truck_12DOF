@@ -1,21 +1,5 @@
-function cfg = defaultPlannerParameters()
-%DEFAULTPLANNERPARAMETERS Default geometry, road, OCP and visualization data.
-%
-% The main tractor/semitrailer geometric dimensions are inherited from the
-% uploaded 7-DOF model. The optimizer itself uses a lower-order kinematic
-% model to keep the nonlinear program compact and robust.
-
-    cfg.casadiPath = '';
-
-    %% Shared 12DOF geometry (no legacy 7DOF constants)
-    required = {'Tractor','Trailer','Body','Motion','Sim','PlannerDefaults'};
-    for k = 1:numel(required)
-        assert(evalin('base',sprintf('exist(''%s'',''var'')',required{k})) == 1, ...
-            'Run the truck 12DOF sim_para.m and control_para.m first: missing %s.',required{k});
-    end
-    Tractor = evalin('base','Tractor'); Trailer = evalin('base','Trailer');
-    Body = evalin('base','Body'); Motion = evalin('base','Motion');
-    Sim = evalin('base','Sim'); P = evalin('base','PlannerDefaults');
+function cfg = defaultPlannerParameters(Tractor,Trailer,Body,Motion,Sim,P)
+%DEFAULTPLANNERPARAMETERS Build the kinematic planner from explicit inputs.
     veh.Lft = Tractor.Lf;
     veh.Lrt = Tractor.Lr;
     veh.Lwt = Tractor.Lw;

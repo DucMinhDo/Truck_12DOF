@@ -16,7 +16,7 @@ if ~isempty(scriptFolder)
     addpath(scriptFolder);
 end
 
-cfg = defaultPlannerParameters();
+cfg = defaultPlannerParameters(Tractor,Trailer,Body,Motion,Sim,PlannerDefaults);
 
 % If CasADi is not already on the MATLAB path, set this field, for example:
 % cfg.casadiPath is inherited from PlannerDefaults; override here if needed.

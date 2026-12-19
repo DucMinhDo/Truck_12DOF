@@ -1,6 +1,10 @@
+close all; clear; clc;
 %% Chọn kịch bản rồi chạy main.m từ MATLAB base workspace
-scenario_id = 11;  % 11 = DLC, 12 = vào cua động lực học (Hy), 13 = vào cua động học
+scenario_id = 12;  % 11 = DLC, 12 = vào cua động lực học (Hy), 13 = vào cua động học
 road_condition = 1; % 1 khô, 2 ướt, 3 tuyết, 4 băng
+
+caseId = 'D'; % A: no Hy bound, B: passive, C: passive/no ESO feedback, D: active
+matchPlantFriction = true; % false for S4, using a saved nominal bend plan
 
 %% 11 - Chuyển làn kép
 speed_case = 1;                     % Chỉ số trong vLevels
@@ -15,15 +19,19 @@ dlc.deltaMaxDeg = 5;
 
 %% 12 và 13 - Chỉ nạp quỹ đạo đã lưu, không chạy bộ tối ưu
 root = fileparts(mfilename('fullpath'));
-hyFile = fullfile(root,'Hy12DOF_Casadi_results.mat');        % run_Hy_12DOF.m
-kinFile = fullfile(root,'Circular12DOF_results.mat');        % run_circular_12DOF.m
-turnDeltaMaxDeg = 12;              % giới hạn góc lái khi mô phỏng
+addpath(root);
+caseCfg = controllerCase(caseId);
+hyFile = fullfile(root,caseCfg.planFile);        % run_Hy_12DOF.m
+kinFile = fullfile(root,'Hy12DOF_Casadi_results.mat');        % run_circular_12DOF.m
 
 %% Khởi tạo xe và bộ điều khiển
-clear ref ref12 ref18 out
-addpath(root);
+clear ref ref12 ref18 out runData
 validateattributes(scenario_id,{'numeric'},{'scalar','integer','>=',11,'<=',13});
 validateattributes(road_condition,{'numeric'},{'scalar','integer','>=',1,'<=',4});
+assert(scenario_id == 12 || caseCfg.enforceHy, ...
+    'Case A requires the unbounded dynamic plan (scenario 12).');
+assert(scenario_id ~= 11 || matchPlantFriction, ...
+    'S4 requires a saved bend reference. Use scenario 12.');
 sim_para;
 if scenario_id == 11
     validateattributes(speed_case,{'numeric'},{'scalar','integer','>=',1,'<=',numel(dlc.vLevels)});
@@ -40,17 +48,22 @@ else
     end
     [ref12,ref18] = loadReference(planFile);
     Sim.Ini_V = ref18.Data(1,1);
-    % Giữ nguyên quỹ đạo khi thử trên mặt đường khác, cập nhật kênh độ bám.
-    if any(abs(ref12.Data(:,12)-mu_road) > 1e-8)
-        warning('main:RoadChanged','Độ bám mô phỏng khác độ bám khi lập quỹ đạo.');
-        ref12.Data(:,12) = mu_road;
-    end
+    muPlanner = ref12.Data(1,12);
+    assert(all(abs(ref12.Data(:,12)-muPlanner)<1e-8), ...
+        'Expected a plan with constant friction.');
 end
 Sim.q0(1) = Sim.Ini_V;
 Sim.Ini_Wf = Sim.Ini_V/Wheel.Rf;
 Sim.Ini_Wr = Sim.Ini_V/Wheel.Rr;
 Sim.Ini_Ws = Sim.Ini_V/Wheel.Rs;
 control_para;
+Motion.Roll.mode = caseCfg.rollMode;
+Motion.useDisturbance = double(caseCfg.useDisturbance);
+if scenario_id == 11
+    muPlanner = muPlant;
+elseif ~matchPlantFriction
+    muController = muPlanner;
+end
 
 %% Tạo tín hiệu ref12 và ref18 cho hai khối From Workspace
 if scenario_id == 11
@@ -60,11 +73,13 @@ if scenario_id == 11
     % 1.2 s là độ dài bộ lọc góc gập trong severe_dlc_gamma.
     durationDLC = dlc.Tacc + dlc.Tsettle + (2*dlc.Lchange+dlc.Lgap)/vCurve + 1.2;
     t = (0:ceil(durationDLC/Ts))'*Ts;
-    [ref18,ref12] = dlcSeries(t,Ts,speed_case,mu_road,Tractor,Trailer,Wheel,dlc);
+    [ref12,ref18] = dlcSeries(t,Ts,speed_case,mu_road,Tractor,Trailer,Wheel,dlc);
 else
-    Motion.Steer.deltaMax = deg2rad(turnDeltaMaxDeg);
+    Motion.Steer.deltaMax = PlannerDefaults.dynamic.deltaMax;
+    ref12.Data(:,12) = muController;
 end
 ref = ref18;
+% The To Workspace blocks return the plotting signals in out.
 out = sim('Truck12DOF_Sim_DLC_Hitch','StopTime','ref12.Time(end)');
 
 function [ref12,ref18] = loadReference(file)
@@ -82,25 +97,4 @@ assert(numel(t)>=2 && t(1)==0 && all(isfinite(t)) && all(diff(t)>0) && ...
     all(isfinite(ref18.Data(:))), 'main:InvalidPlan', ...
     'Kiểm tra thời gian, số kênh và giá trị ref12, ref18 trong %s.',file);
 end
-
-function [ref18,ref12]=dlcSeries(t,Ts,c,mu,T,S,W,dlc)
-n=numel(t);
-D=zeros(n,12);
-g=zeros(n+2,1);
-for i=1:n+2
-    g(i)=severe_dlc_gamma((i-1)*Ts,c,mu,dlc);
-end
-gd=diff(g)/Ts;
-for i=1:n
-    [v,a,Y,dY,psi,r,k]=severe_dlc_reference(t(i),c,mu,dlc);
-    [~,~,~,~,~,r1]=severe_dlc_reference(t(i)+Ts,c,mu,dlc);
-    dr=clamp((r1-r)/Ts,-0.8,0.8);
-    D(i,:)=[v a Y dY psi r dr g(i) r-gd(i) ...
-        clamp(dr-(gd(i+1)-gd(i))/Ts,-1,1) k mu];
-end
-X=cumtrapz(t,D(:,1).*cos(D(:,5)));
-% Heading follows the CG tangent, hence zero body-frame vy.
-delta=atan(T.Lf*D(:,11));
-ref18=truckStateReference(t,D,X,zeros(n,1),delta,T,S,W);
-ref12=timeseries(D,t,'Name','ref12');
-end
+plot_scenario;

@@ -1,4 +1,4 @@
-﻿function figs = plot_open_loop(x,Roll,state_TS,extra_TS,Tractor)
+﻿function [figs,metrics] = plot_open_loop(x,Roll,state_TS,extra_TS,Tractor)
 % Vẽ lại từ workspace mà không chạy mô phỏng. Không xuất file ảnh.
 [t,X] = samples(x,18);
 [s,A] = samples(state_TS,48);
@@ -29,6 +29,16 @@ right = B(:,10:2:14);
 LTR = (left-right)./max(left+right,1);
 figs.ltr = panel('Load transfer ratios',tr,L,s,LTR, ...
     {'LTR_f (-)','LTR_r (-)','LTR_s (-)'});
+if nargout>1
+    use = t>=s(1) & t<=s(end);
+    assert(nnz(use)>1,'No common TruckSim time interval.');
+    model = [X(use,1) rad2deg(X(use,[3 4 5 15 17]))];
+    ts = interp1(s,[A(:,17)/3.6 A(:,19:20) -A(:,[13 40 42])],t(use),'linear');
+    Signal = ["vx_mps";"rt_deg_s";"rs_deg_s";"gamma_deg";"rollT_deg";"rollS_deg"];
+    RMS = sqrt(mean((model-ts).^2,1)).';
+    SignedPeak = (max(abs(model),[],1)-max(abs(ts),[],1)).';
+    metrics = table(Signal,RMS,SignedPeak);
+end
 end
 
 function [t,D] = samples(ts,n)

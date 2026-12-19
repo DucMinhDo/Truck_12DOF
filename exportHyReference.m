@@ -1,4 +1,4 @@
-function [ref18,ref12]=exportHyReference(result,P,Sim)
+function [ref12,ref18]=exportHyReference(result,P,Sim)
 % Also accepts a previously saved dynamic OCP solution.
     assert(result.feasible,'Cannot export an infeasible plan.');
     X=result.X; DX=result.DX; t=result.t(:); psi=X(6,:)'; vx=X(1,:)'; vy=X(2,:)';

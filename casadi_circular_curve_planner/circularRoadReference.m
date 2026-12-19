@@ -5,6 +5,10 @@ function [x, y, psi, kappa] = circularRoadReference(s, road)
 % and exit tangents. This is useful for checking the long trailer body near
 % the beginning and end of the planned maneuver.
 
+    if isfield(road,'secondStart')
+        [x,y,psi,kappa]=reversePose(s,road);
+        return
+    end
     originalSize = size(s);
     s = s(:);
 

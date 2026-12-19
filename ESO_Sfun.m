@@ -1,64 +1,39 @@
-function [sys,x0,str,ts] = ESO_Sfun(t,x,u,flag, ESO)
-% ESO5_Truck_Sfun - Level-1 MATLAB S-function, discrete 5-channel ESO.
-% Inputs u(1:5) yMeas, u(6:10) fModel, u(11) scenario_id.
-% Outputs sys = [eso_next(10); dhat5(5); eObs5(5); z1hat5(5)] (25x1).
-% Stored discrete state x = [z1_vx;d_vx;z1_rt;d_rt;z1_rs;d_rs;
-%                             z1_dphi_t;d_dphi_t;z1_dphi_s;d_dphi_s].
-% Matches the one-step-ahead outputs of the ESO section in eso_smc.m.
+function [sys,x0,str,ts] = ESO_Sfun(~,x,u,flag,ESO)
+%ESO_SFUN Continuous five-channel ESO for [vx, rt, rs, pt, ps].
+% Inputs [y; f] and interleaved states [z1(1); z2(1); ...; z1(5); z2(5)].
+% Outputs [z1; dHat; innovation]. The selector uses channels 6 through 10.
 switch flag
     case 0
-        [sys,x0,str,ts] = mdlInitializeSizes(ESO);
-    case 1
-        y = u(1:5); f = u(6:10);
-        wo = [5;0.07;0.07;0.07;0.06];
-        dLim = [12;5;2;12;12];
-        dx = zeros(10,1);
-        for i=1:5
-            iz=2*i-1; id=2*i;
-            d = min(max(x(id),-dLim(i)),dLim(i));
-            e = y(i)-x(iz);
-            dx(iz) = f(i)+d+2*wo(i)*e;
-            dd = wo(i)^2*e;
-            % Projected dynamics: prevent disturbance state windup.
-            if (x(id)>=dLim(i) && dd>0) || (x(id)<=-dLim(i) && dd<0)
-                dd = 0;
-            end
-            dx(id)=dd;
-        end
-        sys=dx;
-    case 2
-        sys = [];
-    case 3
-        sys = mdlOutputs(t,x,u);
-    case 4
-        sys = [];
-    case 9
-        sys = [];
-    otherwise
-        error('ESO5_Truck_Sfun:InvalidFlag','Unsupported flag %d',flag);
-end
-end
-
-function [sys,x0,str,ts] = mdlInitializeSizes(ESO)
-        s = simsizes;
-        s.NumContStates = 10;
-        s.NumDiscStates = 0;
-        s.NumOutputs = 15;
-        s.NumInputs = 10;
-        s.DirFeedthrough = 1;
-        s.NumSampleTimes = 1;
-        sys = simsizes(s);
+        sizes = simsizes;
+        sizes.NumContStates = 10;
+        sizes.NumDiscStates = 0;
+        sizes.NumOutputs = 15;
+        sizes.NumInputs = 10;
+        sizes.DirFeedthrough = 1;
+        sizes.NumSampleTimes = 1;
+        sys = simsizes(sizes);
         x0 = ESO.z0;
-        assert(numel(x0)==10,'z0 must be a 10-element vector');
         str = [];
         ts = [0 0];
-end
-
-
-function sys = mdlOutputs(t,x,u)
-        y = u(1:5);
-        dLim = [12;5;2;12;12];
+        assert(isequal(size(x0),[10 1]) && isequal(size(ESO.wo),[5 1]) ...
+            && isequal(size(ESO.dLim),[5 1]), 'Invalid ESO dimensions.');
+    case {1,3}
         z1 = x(1:2:9);
-        dhat = min(max(x(2:2:10),-dLim),dLim);
-        sys = [z1;dhat;y-z1];
+        z2 = x(2:2:10);
+        innovation = u(1:5) - z1;
+        dHat = min(max(z2,-ESO.dLim),ESO.dLim);
+        if flag == 3
+            sys = [z1; dHat; innovation];
+            return
+        end
+        dz1 = u(6:10) + dHat + 2*ESO.wo.*innovation;
+        dz2 = ESO.wo.^2 .* innovation;
+        % Freeze only an outward derivative at a disturbance limit.
+        dz2(abs(z2) >= ESO.dLim & z2.*dz2 > 0) = 0;
+        sys = reshape([dz1.'; dz2.'],10,1);
+    case {2,4,9}
+        sys = [];
+    otherwise
+        error('ESO_Sfun:InvalidFlag','Unsupported flag %d',flag);
+end
 end

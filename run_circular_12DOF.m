@@ -37,7 +37,7 @@ fprintf('Target radius %.3f m, nominal steering %.3f deg\n', ...
     Rtarget, rad2deg(atan(Lt/Rtarget)));
 assert(exist('mu_road','var')==1,'Set mu_road in your truck parameter script.');
 scenario_id = 13;
-cfg = defaultPlannerParameters();
+cfg = defaultPlannerParameters(Tractor,Trailer,Body,Motion,Sim,PlannerDefaults);
 if ~isempty(cfg.casadiPath), addpath(cfg.casadiPath); end
 checkCasadiInstallation();
 road = buildCircularRoad(cfg.road);
