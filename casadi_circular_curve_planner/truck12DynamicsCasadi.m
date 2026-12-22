@@ -4,7 +4,9 @@ import casadi.*
 x=SX.sym('x',19); u=SX.sym('u',9); a=SX.sym('a',6);
 T=P.Tractor; S=P.Trailer; W=P.Wheel; Q=P.Resistance; g=P.g;
 v=x(1); vy=x(2); rt=x(3); rs=x(4); ga=x(5); psi=x(6);
-pt=x(16); ps=x(18); phit=x(15); phis=x(17); d=x(19);
+pt=x(16); ps=x(18); phit=x(15); phis=x(17); steer=truckSteeringCalibration();
+speed=fmin(abs(v),steer.speed(end));
+d=steer.gain*x(19)+linearTable(speed,steer.speed,steer.bias);
 c=cos(ga); s=sin(ga); cd=cos(d); sd=sin(d);
 R=[W.Rf;W.Rf;W.Rr;W.Rr;W.Rs;W.Rs]; J=[W.Jf;W.Jf;W.Jr;W.Jr;W.Js;W.Js];
 nt=[W.n_f;W.n_f;W.n_r;W.n_r;W.n_s;W.n_s]; rr=[Q.c_rr_f;Q.c_rr_f;Q.c_rr_r;Q.c_rr_r;Q.c_rr_s;Q.c_rr_s];

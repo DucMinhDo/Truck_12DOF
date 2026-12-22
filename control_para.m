@@ -249,6 +249,7 @@ PlannerDefaults.vMin = 1.5;
 PlannerDefaults.vMax = max(8, 1.5*Sim.Ini_V);
 PlannerDefaults.deltaMax = Motion.Steer.deltaMax;
 PlannerDefaults.steerRateMax = 15*pi/180;
+Motion.Steer.rateMax = PlannerDefaults.steerRateMax;
 PlannerDefaults.gammaMax = 45*pi/180;
 PlannerDefaults.driveMax = Alloc.Tdrive_max; % Total front-axle drive torque [Nm], as plant wired.
 PlannerDefaults.brakeMax = Alloc.Tb_max; % Each of six modeled wheel groups [Nm].

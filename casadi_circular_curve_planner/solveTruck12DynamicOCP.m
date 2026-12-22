@@ -15,6 +15,7 @@ else
 end
 setObjectiveAndGuess(opti,v,nominal,P,road);
 result = solveAndValidate(opti,v,model,P);
+result.steeringCalibration = truckSteeringCalibration();
 fprintf('Peak |Hy| = %.2f N; peak |gamma| = %.2f deg; feasible = %d\n', ...
     result.peakHy,result.peakGamma,result.feasible);
 end

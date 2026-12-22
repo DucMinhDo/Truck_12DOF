@@ -8,7 +8,7 @@ DATASET_TITLE 7DOF
 CATEGORY Handling and Stability Tests
 TITLE 7DOF <Handling and Stability Tests>
 
-! This run was made 23:02 on December 15, 2026.
+! This run was made 22:01 on December 22, 2026.
 
 !------------------------------------------------------------------------------------
 ! SYSTEM PARAMETERS (SIMULATION AND MODEL OPTIONS)
@@ -84,7 +84,7 @@ OPT_VS_FILETYPE     3 ! Type of output file: 3 -> 32-bit ERD & RT, 1-> 64-bit VS
                       ! 2-> 32-bit VS, 0 -> no output file
 OPT_WRITE           1 ; - ! [D] Write outputs when T > TSTART_WRITE? 1 -> write, 0
                       ! -> don't write; change this using VS Commands or Events
-! RTIME  0.8836333333 ; - ! CALC -- Computational efficiency (sec/sim. sec)
+! RTIME  0.7239666667 ; - ! CALC -- Computational efficiency (sec/sim. sec)
 R_GRAVITY           1 ; - ! [D] Scale factor applied to acceleration of gravity [I]
 TSTART             30 ; s ! Starting time for the simulation clock
 TSTART_T_EVENT      0 ; s ! [D] Event clock reset time: T_EVENT = T - TSTART_T_EVENT

@@ -37,9 +37,9 @@ với C và D. Sau lần chạy cuối, nạp lại từng ca bằng `load('S3_B
 | S5b | `plot_S5("bend",B,D)` | So sánh hai lần bám cùng quỹ đạo cua đảo chiều đã cung cấp, mã 12. |
 
 Các lệnh vẽ không tạo nhiễu, thay tải, lập quỹ đạo hoặc chạy lại mô phỏng.
-Mã 13 vẽ theo đúng `ref18` đã nạp. Hiện `kinFile` trong `main.m` trỏ đến
-`Hy12DOF_Casadi_results.mat`. Để dùng tham chiếu động học từ
-`run_circular_12DOF.m`, chọn `Circular12DOF_results.mat` cho `kinFile`.
+Mã 13 dùng `Circular12DOF_results.mat` do `run_circular_12DOF.m` tạo.
+Mã 12 nạp nghiệm động lực học. Khi thiếu tệp ở thư mục gốc, `main.m`
+tìm nghiệm tương ứng trong `paper_results`.
 
 Khi quét tham số, lưu riêng từng nghiệm B hoặc từng lần chạy, rồi gọi
 hai hàm dưới đây với các tệp và biến tương ứng.
@@ -160,10 +160,35 @@ giây, chỉ áp dụng cho `FxDisplay`. Bỏ tham số này để xem trực ti
 `FxEquivalent`. Đây là lực quy đổi từ lệnh mô-men, có thể khác lực lốp
 thực tế. Hai phép kiểm tra luôn dùng dữ liệu gốc.
 
-## Tín hiệu bám quỹ đạo
+## Luật bám chung
 
-`dlcSeries`, `loadReference` và `exportHyReference` trả về
-`[ref12, ref18]`. Hai tín hiệu nội bộ của nhánh lái là
-`pathData = [sPath; er; ePsi; eY; eYdot]` và
-`artData = [sArt; eGammaDot; eGamma]`. Phần tử đầu là biến trượt,
-các phần tử còn lại là sai số dùng lại trong luật lái trực tiếp.
+Chạy `main.m` hoặc `paperTracking.m` khi mô hình đã đóng. Hai script gọi
+`configureTrackingModel` để kết nối mô hình 12-DOF và cấu hình bộ điều khiển
+trong bộ nhớ. Chạy trực tiếp tệp SLX sẽ dùng cấu hình lưu sẵn của tệp.
+Không cần sửa SLX. Dùng `testGeneralTracking` để kiểm tra các phép biến đổi.
+
+```matlab
+paperTests = ["unbounded","nominal","dlc4"];
+paperTracking
+```
+
+`unbounded` chạy A với plan0_300_0, `nominal` chạy B/C/D với plan3_300_0.
+Các thử nghiệm dùng chung bộ điều khiển. Giới hạn góc lái phụ thuộc vào
+cấu hình đầu vào. Giới hạn tốc độ lái lấy từ `PlannerDefaults.steerRateMax`.
+Có thể đặt `paperOutputDir` để lưu kết quả riêng. Xóa biến này bằng
+`clear paperOutputDir` để quay lại `paper_results`.
+
+`steeringReference` giữ nguyên 12 kênh gốc và thêm X, vận tốc ngang của
+khối tâm đầu kéo và góc lái cấp trước. Với nghiệm động lực học mới,
+`result.steeringCalibration` mô tả ánh xạ đã dùng trong planner.
+Nghiệm cũ thiếu trường này được hiểu là góc bánh xe hiệu dụng.
+Nếu nghiệm cũ đã dùng hiệu chỉnh, cần bổ sung đúng thông số lúc tối ưu
+hoặc tạo lại nghiệm. Với nghiệm động học dùng trạng thái thứ sáu.
+Khi không có góc tối ưu, lấy atan(L*kappa) và quy đổi sang lệnh lái.
+
+`pathTrackingSMC` chiếu sai lệch vị trí khối tâm lên trục dọc và ngang
+theo hướng đầu kéo tham chiếu. Đạo hàm sai số ngang bao gồm chuyển động
+quay của hệ trục. Hai tín hiệu nội bộ là
+`pathData = [sPath; er; ePsi; eNormal; eNormalDot]` và
+`artData = [sArt; eGammaDot; eGamma]`. Các chỉ tiêu sai số cầu xe vẫn tính
+theo pháp tuyến của từng đường bám trong `trackingMetrics`.

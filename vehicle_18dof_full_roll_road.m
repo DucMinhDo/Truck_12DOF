@@ -75,45 +75,22 @@ function [dxdt,y,vx,r_t,Y,phi_t,phi_s] = vehicle_18dof_full_roll_road(x,u,mu_roa
 %
 % Tractor receives -M_w and semitrailer receives +M_w.
 %
-% PARAMETER WARNING
-% -----------------
-% m_st and I_xzt were already scaled from Karimyan et al. (2023) ratios in
-% the 16-state model.  The NEW trailer-roll parameters m_ss, I_xxs, I_xzs,
-% K_phi_s, C_phi_s, K_phi_w and C_phi_w are also ratio-scaled estimates.
-% Replace them with TruckSim-identified values for final validation.
-%
-% This is therefore a verification extension of the current model, not a
-% claim that the current TruckSim semitrailer roll parameters have already
-% been identified.
-% =========================================================================
-
-%% 1. MAIN VEHICLE PARAMETERS - from 14DOF_roll.par
-% Lead unit sprung 4455 kg, front/rear unsprung axle groups 570/735 kg.
-% Trailer sprung 6000 kg, trailer unsprung axle group 640 kg.
-% NO EXTRA PAYLOAD is declared in the expanded loaded-combination dataset.
-% Total CG yaw inertias below use the parallel-axis theorem with unsprung
-% axle-group masses concentrated at axle centers; rotary axle inertias are
-% not fully represented. These are approximations, not direct TruckSim Izz.
+%% 1. TruckSim open-loop calibration (see sim_para.m)
 m_t   = 5760.000000;
 m_s   = 6640.000000;
 m_tot = m_t + m_s;
-g     = 9.81;
-I_zt  = 39504.373902;
-I_zs  = 186213.725301;
+g     = 9.80665;
+I_zt  = 40124.3739;
+I_zs  = 186458.7253;
 % Sprung masses and their inertia products as given in TruckSim.
 m_st  = 4455.0;
 m_ss  = 6000.0;
 I_xzt = 1626.0;   % sign convention still must be verified
 I_xzs = 0.0;
-% Estimated parallel-axis inertias about roll axes in current 8x8 solve.
-% Tractor roll center interpolated between steer and drive axle;
-% trailer roll center approximated from its axle (NOT identified 3D axis).
-I_xxt = 3988.825584;
-I_xxs = 10413.450000;
-% Wheel spin inertias retained pending wheel/hub/tire combined identification.
-I_wf = 40.0;
-I_wr = 40.0;
-I_ws = 50.0;
+% Per-side wheel and tire spin inertias.
+I_wf = 10 + 14;
+I_wr = 20 + 2*14;
+I_ws = 20 + 2*14;
 
 %% 2. GEOMETRY - TruckSim positions with TOTAL CG convention
 % Tractor axle x: front 0.000 m, rear 3.500 m, hitch 2.750 m.
@@ -156,11 +133,13 @@ c_rr_s = 0.0041;  % RR_C, RR_V handled in function
 % Trailer roll center along hitch axle is NOT fully determined by par file.
 h_t = 0.618064315;  % tractor CG to modeled roll axis, estimated
 h_s = 0.275000000;  % trailer CG to axle roll center, estimated
+I_xxt = 2287 + m_st*h_t^2;
+I_xxs = 9959.7 + m_ss*h_s^2;
 % Two springs/dampers per axle; lever arms: half left/right separation.
 % Auxiliary roll moment is supplied in Nm/deg -> converted to Nm/rad.
-K_phi_f = 586026.625861;
-K_phi_r = 435943.669270;
-K_phi_s = 521887.338539;
+K_phi_f = 250e3*0.89^2/2 + 8500*180/pi;
+K_phi_r = 700e3/2 + 1500*180/pi;
+K_phi_s = 700e3/2 + 3000*180/pi;
 C_phi_f = 9075.000000;
 C_phi_r = 15000.000000;
 C_phi_s = 15000.000000;
@@ -195,7 +174,9 @@ phi_s  = x(17);
 dphi_s = x(18);
 
 %% 7. READ INPUTS
-delta_f   = u(1);
+steer = truckSteeringCalibration();
+speed = min(abs(vx),steer.speed(end));
+delta_f = steer.gain*u(1) + interp1(steer.speed,steer.bias,speed,'linear');
 T_f_drive = u(2);
 M_act     = u(3);
 Tb_fL = max(u(4),0.0);
@@ -261,10 +242,7 @@ sigma_sL = clipval((R_s*omega_sL - Vx_sL_w)/(abs(Vx_sL_w)+eps_v),-0.95,5.0);
 sigma_sR = clipval((R_s*omega_sR - Vx_sR_w)/(abs(Vx_sR_w)+eps_v),-0.95,5.0);
 
 %% 12. AERODYNAMIC DRAG
-c_vloss = 30.0;  % N/(m/s), identified lumped drivetrain/parasitic loss
-F_aero = 0.5*rho_a*C_D*A_a*vx*abs(vx);
-F_loss = c_vloss*vx;
-F_a = F_aero + F_loss;
+F_a = 0.5*rho_a*C_D*A_a*vx*abs(vx);
 
 %% 13. INITIAL ACCELERATION ESTIMATES FOR LOAD ITERATION
 F_rr_0 = c_rr_f*F_zf_0 + c_rr_r*F_zr_0 + c_rr_s*F_zs_0;
@@ -731,7 +709,7 @@ end
 function Frr = rolling_resistance(c_rr,Fz,Vx)
 if abs(Vx) >= 1.0e-4
     % TruckSim Tire: RR_C=0.0041, RR_V=0.0000256
-    Frr = -(c_rr + 0.0000256*abs(Vx))*Fz*sign(Vx);
+    Frr = -(c_rr + 2.56e-5*3.6*abs(Vx))*Fz*sign(Vx);
 else
     Frr = 0.0;
 end

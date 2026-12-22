@@ -22,10 +22,11 @@ root = fileparts(mfilename('fullpath'));
 addpath(root);
 caseCfg = controllerCase(caseId);
 hyFile = fullfile(root,caseCfg.planFile);        % run_Hy_12DOF.m
-kinFile = fullfile(root,'Hy12DOF_Casadi_results.mat');        % run_circular_12DOF.m
+kinFile = fullfile(root,'Circular12DOF_results.mat');        % run_circular_12DOF.m
 
 %% Khởi tạo xe và bộ điều khiển
-clear ref ref12 ref18 out runData
+clear ref ref12 ref15 ref18 out runData
+plan = struct();
 validateattributes(scenario_id,{'numeric'},{'scalar','integer','>=',11,'<=',13});
 validateattributes(road_condition,{'numeric'},{'scalar','integer','>=',1,'<=',4});
 assert(scenario_id == 12 || caseCfg.enforceHy, ...
@@ -33,7 +34,8 @@ assert(scenario_id == 12 || caseCfg.enforceHy, ...
 assert(scenario_id ~= 11 || matchPlantFriction, ...
     'S4 requires a saved bend reference. Use scenario 12.');
 sim_para;
-if scenario_id == 11
+prescribed = scenario_id == 11;
+if prescribed
     validateattributes(speed_case,{'numeric'},{'scalar','integer','>=',1,'<=',numel(dlc.vLevels)});
     validateattributes([dlc.vStart dlc.vLevels dlc.Tacc dlc.Lchange dlc.laneShift], ...
         {'numeric'},{'real','finite','positive'});
@@ -43,10 +45,14 @@ if scenario_id == 11
 else
     if scenario_id == 12
         planFile = hyFile;
+        if ~isfile(planFile)
+            planFile = fullfile(root,'paper_results', ...
+                sprintf('plan%d_300_0.mat',3*caseCfg.enforceHy));
+        end
     else
         planFile = kinFile;
     end
-    [ref12,ref18] = loadReference(planFile);
+    [ref12,ref18,plan] = loadReference(planFile);
     Sim.Ini_V = ref18.Data(1,1);
     muPlanner = ref12.Data(1,12);
     assert(all(abs(ref12.Data(:,12)-muPlanner)<1e-8), ...
@@ -56,17 +62,23 @@ Sim.q0(1) = Sim.Ini_V;
 Sim.Ini_Wf = Sim.Ini_V/Wheel.Rf;
 Sim.Ini_Wr = Sim.Ini_V/Wheel.Rr;
 Sim.Ini_Ws = Sim.Ini_V/Wheel.Rs;
+Sim.x0(1) = Sim.Ini_V;
+
+Sim.x0(9:14) = [
+    Sim.Ini_Wf;
+    Sim.Ini_Wf;
+    Sim.Ini_Wr;
+    Sim.Ini_Wr;
+    Sim.Ini_Ws;
+    Sim.Ini_Ws
+];
 control_para;
 Motion.Roll.mode = caseCfg.rollMode;
 Motion.useDisturbance = double(caseCfg.useDisturbance);
-if scenario_id == 11
-    muPlanner = muPlant;
-elseif ~matchPlantFriction
-    muController = muPlanner;
-end
 
 %% Tạo tín hiệu ref12 và ref18 cho hai khối From Workspace
-if scenario_id == 11
+if prescribed
+    muPlanner = muPlant;
     Motion.Steer.deltaMax = deg2rad(dlc.deltaMaxDeg);
     Ts = Ctrl.Ts;
     vCurve = severe_dlc_reference(dlc.Tacc,speed_case,mu_road,dlc);
@@ -75,16 +87,33 @@ if scenario_id == 11
     t = (0:ceil(durationDLC/Ts))'*Ts;
     [ref12,ref18] = dlcSeries(t,Ts,speed_case,mu_road,Tractor,Trailer,Wheel,dlc);
 else
+    if ~matchPlantFriction, muController = muPlanner; end
     Motion.Steer.deltaMax = PlannerDefaults.dynamic.deltaMax;
     ref12.Data(:,12) = muController;
 end
 ref = ref18;
 % The To Workspace blocks return the plotting signals in out.
-out = sim('Truck12DOF_Sim_DLC_Hitch','StopTime','ref12.Time(end)');
+ref15 = steeringReference(ref12,ref18,plan,Motion,Steering);
+mdl = 'Truck12DOF_Sim_DLC_Hitch';
+assert(~bdIsLoaded(mdl),'Close the loaded model before running main.m.');
+load_system(mdl);
+try
+    configureTrackingModel(mdl);
+    out = sim(mdl,'StopTime','ref12.Time(end)','ReturnWorkspaceOutputs','on');
+catch failure
+    close_system(mdl,0);
+    rethrow(failure);
+end
+close_system(mdl,0);
 
-function [ref12,ref18] = loadReference(file)
+function [ref12,ref18,plan] = loadReference(file)
 assert(isfile(file),'main:MissingPlan','Không tìm thấy file quỹ đạo %s.',file);
-data = load(file,'ref12','ref18');
+data = load(file);
+plan = struct();
+if isfield(data,'result')
+    plan = data.result;
+    assert(~isfield(plan,'feasible') || plan.feasible,'Rejected tracking reference.');
+end
 assert(all(isfield(data,{'ref12','ref18'})) && isa(data.ref12,'timeseries') && ...
     isa(data.ref18,'timeseries'),'main:InvalidPlan', ...
     'File %s cần chứa hai timeseries ref12 và ref18.',file);

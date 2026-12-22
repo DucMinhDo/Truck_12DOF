@@ -51,7 +51,7 @@ end
 ref18 = truckStateReference(ref12.Time,ref12.Data,referenceInfo.Xcg, ...
     referenceInfo.vyKinematic,referenceInfo.delta,Tractor,Trailer,Wheel);
 ref = ref18;
-save(fullfile(root,'Circular12DOF_results.mat'),'ref12','ref18');
+save(fullfile(root,'Circular12DOF_results.mat'),'ref12','ref18','result');
 plotPlanningResults(result,cfg,road);
 % load_system('Truck12DOF_Sim');
 % set_param('Truck12DOF_Sim','SimulationCommand','update');

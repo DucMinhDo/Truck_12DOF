@@ -1,6 +1,6 @@
-function paperChecks
+function paperChecks(folder)
 % Checks on unfiltered logs. Discrete mode occupancy excludes the final sample.
-folder=fullfile(fileparts(mfilename('fullpath')),'paper_results');
+if nargin==0, folder=fullfile(fileparts(mfilename('fullpath')),'paper_results'); end
 road_condition=1;
 sim_para;
 control_para;
