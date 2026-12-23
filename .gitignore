@@ -1,0 +1,8 @@
+build/
+results/
+*.slxc
+slprj/
+data/references/*.mat
+!data/references/Hy12DOF_Casadi_results.mat
+__pycache__/
+*.slx.autosave
