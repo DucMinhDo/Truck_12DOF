@@ -26,6 +26,7 @@ v.V = opti.variable(9,P.N+1);
 v.tf = opti.variable();
 v.q = opti.variable(1,P.N+1);
 inputScale = [P.rateMax; P.driveMax; repmat(P.brakeMax,6,1); P.rollScale];
+v.inputScale = inputScale;
 v.X = diag(P.stateScale)*v.Z;
 v.U = diag(inputScale)*v.V;
 end
@@ -124,7 +125,37 @@ o.set_initial(v.Z,z0);
 o.set_initial(v.V,0);
 o.set_initial(v.q,nominal.q);
 o.set_initial(v.tf,road.totalLength/P.vRef);
-o.minimize(sumsqr(v.Z-z0) + P.controlWeight*sumsqr(v.V) ...
+% A paired constrained run may start from its unbounded solution.
+if isfield(P,'initialPlan')
+    prev = P.initialPlan;
+    o.set_initial(v.Z,prev.X./P.stateScale);
+    o.set_initial(v.V,prev.U./v.inputScale);
+    o.set_initial(v.q,prev.station);
+    o.set_initial(v.tf,prev.t(end));
+end
+% Optional inverse dynamics: fit the prescribed motion on its own time grid.
+% No feedback, force cost or force inequality in this mode.
+if isfield(P,'inversePlan')
+    w = P.inversePlan;
+    assert(~P.enforceHy && numel(w.t)==P.N+1 && w.t(1)==0 ...
+        && max(abs(diff(w.t)-w.t(end)/P.N))<1e-10);
+    o.subject_to(v.tf==w.t(end));
+    o.set_initial(v.tf,w.t(end));
+    psi = v.X(6,:);
+    rear = v.X([8 7],:)-P.Tractor.Lr*[cos(psi);sin(psi)];
+    % Residual scales: 10 cm, 0.05 m/s and 0.02 rad on both body headings.
+    err = [(rear-w.rear)/.10; (v.X(1,:)-w.z(5,:))/.05; ...
+           (psi-w.z(3,:))/.02; (psi-v.X(5,:)-w.z(4,:))/.02];
+    o.minimize(sumsqr(err) + P.controlWeight*sumsqr(v.V) ...
+        + sumsqr((v.q-nominal.q)/P.stationScale));
+    return
+end
+target = z0;
+if isfield(P,'gammaRef')
+    validateattributes(P.gammaRef,{'double'},{'size',[1 P.N+1],'real','finite'});
+    target(5,:) = P.gammaRef/P.stateScale(5);
+end
+o.minimize(sumsqr(v.Z-target) + P.controlWeight*sumsqr(v.V) ...
     + sumsqr((v.q-nominal.q)/P.stationScale));
 end
 

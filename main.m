@@ -1,5 +1,5 @@
 % Select a stage. Edit its settings at the top of the matching runs/ script.
-task = 1;
+task = 7;
 setenv('CASADI_MATLAB_PATH','F:/Apps/Casadi')
 setup_paths;
 switch task
@@ -15,6 +15,8 @@ switch task
         run_05_robustness
     case 6
         run_06_paper
+    case 7
+        run_07_hitch_comparison
     otherwise
-        error('Choose task 1..6.');
+        error('Choose task 1..7.');
 end
