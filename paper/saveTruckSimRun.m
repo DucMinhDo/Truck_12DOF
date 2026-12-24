@@ -16,7 +16,14 @@ assert(isequal(t,te,tu) && abs(t(end)-tr(end))<=1.1*Ts && t(1)==0, ...
     'Incomplete TruckSim run or inconsistent sample times.');
 ref=interp1(tr,r,min(t,tr(end)));
 assert(all(isfinite(ref),'all'));
-file=fullfile(cfg.folder,compose("mass%d_%s.mat",round(100*cfg.massFactor),id));
-save(file,'cfg','id','t','x','ref','eso','u','fz','ltr','-v7.3');
+if cfg.scenario==12
+    [th,fyH]=truckSamples(out.tsHitch,1);
+    assert(isequal(t,th) && all(isfinite(fyH)));
+    file=fullfile(cfg.folder,'tracking54.mat');
+    save(file,'cfg','id','t','x','ref','eso','u','fz','ltr','fyH','-v7.3');
+else
+    file=fullfile(cfg.folder,"mass100_"+id+".mat");
+    save(file,'cfg','id','t','x','ref','eso','u','fz','ltr','-v7.3');
+end
 fprintf('Saved %s\n',file);
 end

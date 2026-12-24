@@ -8,7 +8,7 @@ DATASET_TITLE 7DOF
 CATEGORY Handling and Stability Tests
 TITLE 7DOF <Handling and Stability Tests>
 
-! This run was made 13:49 on December 24, 2026.
+! This run was made 16:36 on December 24, 2026.
 
 !------------------------------------------------------------------------------------
 ! SYSTEM PARAMETERS (SIMULATION AND MODEL OPTIONS)
@@ -84,7 +84,7 @@ OPT_VS_FILETYPE     3 ! Type of output file: 3 -> 32-bit ERD & RT, 1-> 64-bit VS
                       ! 2-> 32-bit VS, 0 -> no output file
 OPT_WRITE           1 ; - ! [D] Write outputs when T > TSTART_WRITE? 1 -> write, 0
                       ! -> don't write; change this using VS Commands or Events
-! RTIME   3.000748503 ; - ! CALC -- Computational efficiency (sec/sim. sec)
+! RTIME   4.559013552 ; - ! CALC -- Computational efficiency (sec/sim. sec)
 R_GRAVITY           1 ; - ! [D] Scale factor applied to acceleration of gravity [I]
 TSTART         25.384 ; s ! Starting time for the simulation clock
 TSTART_T_EVENT      0 ; s ! [D] Event clock reset time: T_EVENT = T - TSTART_T_EVENT
@@ -6247,8 +6247,8 @@ Z_PROFILE_OFFSET(2) 0 ; mm ! Offset added (after gain) to get elevation incremen
 !------------------------------------------------------------------------------------
 DEFINE_PARAMETER AIR_SPEED_REF = 50; km/h ;
 
-DEFINE_OUTPUT v_mod3 = 0.0233745; - ; v_mod3 
-DEFINE_OUTPUT v_mod4 = 0.534717; - ; v_mod4 
+DEFINE_OUTPUT v_mod3 = 0.0233466; - ; v_mod3 
+DEFINE_OUTPUT v_mod4 = 0.53461; - ; v_mod4 
 
 !------------------------------------------------------------------------------------
 ! EQUATIONS OUT (AT THE END OF EVERY TIME STEP)
@@ -6282,34 +6282,34 @@ SV_ADIVE_AXLE_2     0 ; deg ! ODE #39: Dive of axle 2
 SV_ADIVE_AXLE_3     0 ; deg ! ODE #15: Dive of axle 3
 SV_AERO_ROAD_ID_1   1 ; - ! Road surface ID for tracked road point
 SV_AERO_ROAD_ID_2   1 ; - ! Road surface ID for tracked road point
-SV_AERO_ROAD_STA_1 21.9919663 ; m ! Road path station for tracked road point
-SV_AERO_ROAD_STA_2 22.1665933 ; m ! Road path station for tracked road point
+SV_AERO_ROAD_STA_1 22.06401685 ; m ! Road path station for tracked road point
+SV_AERO_ROAD_STA_2 22.23855442 ; m ! Road path station for tracked road point
 SV_AROLLSTR_AXLE_1  0 ; deg ! ODE #26: Roll steer of axle 1
 SV_AROLLSTR_AXLE_2  0 ; deg ! ODE #38: Roll steer of axle 2
 SV_AROLLSTR_AXLE_3  0 ; deg ! ODE #14: Roll steer of axle 3
-SV_ART_H1 -1.333319823 ; deg ! ODE #9: Articulation angle for unit 2
+SV_ART_H1 -1.365804357 ; deg ! ODE #9: Articulation angle for unit 2
 SV_AT_LOCKED_STATE  0 ; - ! Lock state of automatical transmission
-SV_AVX -0.04229421743 ; deg/s ! ODE #129: Body-X roll rate of unit 1 sprung-mass
-SV_AVX2 -0.0009042323956 ; deg/s ! ODE #130: Body-X roll rate of unit 2 sprung-mass
-SV_AVX_A1 0.008232602652 ; deg/s ! ODE #137: Roll rate of axle 1
-SV_AVX_A2 0.02979605697 ; deg/s ! ODE #141: Roll rate of axle 2
-SV_AVX_A3 0.02559626955 ; deg/s ! ODE #133: Roll rate of axle 3
-SV_AVY -0.00864404266 ; deg/s ! ODE #128: Body-Y pitch rate of unit 1 sprung-mass
-SV_AVY2 -0.03830588338 ; deg/s ! ODE #131: Body-Y pitch rate of unit 2 sprung-mass
-SV_AVY_L1 74.24297224 ; rpm ! ODE #139: Spin of axle 1, L wheel
-SV_AVY_L2  74.2332935 ; rpm ! ODE #143: Spin of axle 2, L wheel
-SV_AVY_L3 74.11107572 ; rpm ! ODE #135: Spin of axle 3, L wheel
-SV_AVY_OLD_L1 74.24297224 ; rpm ! Wheel L1 spin (previous time step)
-SV_AVY_OLD_L2 74.2332935 ; rpm ! Wheel L2 spin (previous time step)
-SV_AVY_OLD_L3 74.11107572 ; rpm ! Wheel L3 spin (previous time step)
-SV_AVY_OLD_R1 74.45689249 ; rpm ! Wheel R1 spin (previous time step)
-SV_AVY_OLD_R2 74.43088449 ; rpm ! Wheel R2 spin (previous time step)
-SV_AVY_OLD_R3 74.50699176 ; rpm ! Wheel R3 spin (previous time step)
-SV_AVY_R1 74.45689249 ; rpm ! ODE #140: Spin of axle 1, R wheel
-SV_AVY_R2 74.43088449 ; rpm ! ODE #144: Spin of axle 2, R wheel
-SV_AVY_R3 74.50699176 ; rpm ! ODE #136: Spin of axle 3, R wheel
-SV_AVZ   0.3184155174 ; deg/s ! ODE #127: Body-Z yaw rate of unit 1 sprung-mass
-SV_AVZ2  0.6496150697 ; deg/s ! ODE #132: Body-Z yaw rate of unit 2 sprung-mass
+SV_AVX -0.04171802721 ; deg/s ! ODE #129: Body-X roll rate of unit 1 sprung-mass
+SV_AVX2 -0.0008307107097 ; deg/s ! ODE #130: Body-X roll rate of unit 2 sprung-mass
+SV_AVX_A1 0.00795771523 ; deg/s ! ODE #137: Roll rate of axle 1
+SV_AVX_A2 0.02942025429 ; deg/s ! ODE #141: Roll rate of axle 2
+SV_AVX_A3 0.02528480025 ; deg/s ! ODE #133: Roll rate of axle 3
+SV_AVY -0.007942927416 ; deg/s ! ODE #128: Body-Y pitch rate of unit 1 sprung-mass
+SV_AVY2 -0.03789295525 ; deg/s ! ODE #131: Body-Y pitch rate of unit 2 sprung-mass
+SV_AVY_L1 74.20835923 ; rpm ! ODE #139: Spin of axle 1, L wheel
+SV_AVY_L2 74.20090459 ; rpm ! ODE #143: Spin of axle 2, L wheel
+SV_AVY_L3 74.07571007 ; rpm ! ODE #135: Spin of axle 3, L wheel
+SV_AVY_OLD_L1 74.20835923 ; rpm ! Wheel L1 spin (previous time step)
+SV_AVY_OLD_L2 74.20090459 ; rpm ! Wheel L2 spin (previous time step)
+SV_AVY_OLD_L3 74.07571007 ; rpm ! Wheel L3 spin (previous time step)
+SV_AVY_OLD_R1 74.42833322 ; rpm ! Wheel R1 spin (previous time step)
+SV_AVY_OLD_R2 74.40401647 ; rpm ! Wheel R2 spin (previous time step)
+SV_AVY_OLD_R3 74.48134439 ; rpm ! Wheel R3 spin (previous time step)
+SV_AVY_R1 74.42833322 ; rpm ! ODE #140: Spin of axle 1, R wheel
+SV_AVY_R2 74.40401647 ; rpm ! ODE #144: Spin of axle 2, R wheel
+SV_AVY_R3 74.48134439 ; rpm ! ODE #136: Spin of axle 3, R wheel
+SV_AVZ   0.3275195463 ; deg/s ! ODE #127: Body-Z yaw rate of unit 1 sprung-mass
+SV_AVZ2  0.6655794101 ; deg/s ! ODE #132: Body-Z yaw rate of unit 2 sprung-mass
 SV_AV_ENG           0 ; rpm ! ODE #145: Engine crankshaft spin
 SV_AV_SHAFT_L1 74.89644381 ; rpm ! ODE #148: Left-front driveshaft speed
 SV_AV_SHAFT_L2 74.89644381 ; rpm ! ODE #150: Left-rear driveshaft speed
@@ -6317,19 +6317,19 @@ SV_AV_SHAFT_R1 74.89644381 ; rpm ! ODE #149: Right-front driveshaft speed
 SV_AV_SHAFT_R2 74.89644381 ; rpm ! ODE #151: Right-rear driveshaft speed
 SV_AV_TC            0 ; rpm ! ODE #146: Torque coupling output shaft spin
 SV_AV_TR_OUT        0 ; rpm ! ODE #147: Transmission output shaft spin
-SV_A_COL -0.9395027533 ; deg ! ODE #48: Steering wheel angle
-SV_A_COL_OLD -0.9395027533 ; deg ! Steering column angle at previous time step
-SV_A_IN_GR1 -0.01639741638 ; - ! ODE #52: Steering gear input position for 1
+SV_A_COL -0.6416063603 ; deg ! ODE #48: Steering wheel angle
+SV_A_COL_OLD -0.6416063603 ; deg ! Steering column angle at previous time step
+SV_A_IN_GR1 -0.01119814349 ; - ! ODE #52: Steering gear input position for 1
 SV_A_IN_GR2        -0 ; - ! ODE #57: Steering gear input position for 2
 SV_A_IN_GR3         0 ; - ! ODE #62: Steering gear input position for 3
 SV_A_TBAR           0 ; deg ! T-bar angle (angle between column and pinion)
-SV_A_X_H1 0.0009099770865 ; deg ! Hitch_1 roll
-SV_A_Y_H1 0.265045864 ; deg ! Hitch_1 pitch
-SV_A_Z_H1 -1.333319823 ; deg ! Hitch_1 articulation
-SV_BETA_OLD 0.1421212282 ; deg ! Sideslip (ISO) at previous time step
-SV_BETA_OLD_2 0.4531964058 ; deg ! Sideslip (ISO) at previous time step
-SV_BETA_RD_OLD 0.1421212282 ; deg ! Sideslip (road) at previous time step
-SV_BETA_RD_OLD_2 0.4531964058 ; deg ! Sideslip (road) at previous time step
+SV_A_X_H1 0.0008851155843 ; deg ! Hitch_1 roll
+SV_A_Y_H1 0.2648677382 ; deg ! Hitch_1 pitch
+SV_A_Z_H1 -1.365804357 ; deg ! Hitch_1 articulation
+SV_BETA_OLD 0.1470515819 ; deg ! Sideslip (ISO) at previous time step
+SV_BETA_OLD_2 0.4646280051 ; deg ! Sideslip (ISO) at previous time step
+SV_BETA_RD_OLD 0.1470515819 ; deg ! Sideslip (road) at previous time step
+SV_BETA_RD_OLD_2 0.4646280051 ; deg ! Sideslip (road) at previous time step
 SV_BRAKE_STATE_OLD  0 ; - ! Old state of braking, used for clutch control
 SV_CL_ACCEL_SHIFT   0 ; - ! Is clutch in auto control for low-speed accel?
 SV_CL_AUTO_SHIFT    0 ; - ! Is clutch in auto control for a gear change?
@@ -6354,12 +6354,12 @@ SV_CL_TWIN_RF_SPIN_OLD 0 ; rpm ! Rel. spin of RF twin clutch at prev. time step
 SV_CL_TWIN_RR_LOCKED_STATE 0 ; - ! Lock state of RR twin clutch
 SV_CL_TWIN_RR_SLIP_REF 0 ; deg ! Ref. angle for RR twin clutch
 SV_CL_TWIN_RR_SPIN_OLD 0 ; rpm ! Rel. spin of RR twin clutch at prev. time step
-SV_CMP_S_L1 69.2199723 ; mm ! Compression of L1 suspension spring
-SV_CMP_S_L2 22.50245454 ; mm ! Compression of L2 suspension spring
-SV_CMP_S_L3 25.71600041 ; mm ! Compression of L3 suspension spring
-SV_CMP_S_R1 69.49756003 ; mm ! Compression of R1 suspension spring
-SV_CMP_S_R2 22.7520785 ; mm ! Compression of R2 suspension spring
-SV_CMP_S_R3 25.8912084 ; mm ! Compression of R3 suspension spring
+SV_CMP_S_L1 69.22695761 ; mm ! Compression of L1 suspension spring
+SV_CMP_S_L2 22.49915306 ; mm ! Compression of L2 suspension spring
+SV_CMP_S_L3 25.71347638 ; mm ! Compression of L3 suspension spring
+SV_CMP_S_R1 69.51067971 ; mm ! Compression of R1 suspension spring
+SV_CMP_S_R2 22.75765372 ; mm ! Compression of R2 suspension spring
+SV_CMP_S_R3 25.89480719 ; mm ! Compression of R3 suspension spring
 SV_CONTACT_ID_L1I   1 ; - ! Road surface ID for tire contact
 SV_CONTACT_ID_L1O   1 ; - ! Road surface ID for tire contact
 SV_CONTACT_ID_L2I   1 ; - ! Road surface ID for tire contact
@@ -6372,18 +6372,18 @@ SV_CONTACT_ID_R2I   1 ; - ! Road surface ID for tire contact
 SV_CONTACT_ID_R2O   1 ; - ! Road surface ID for tire contact
 SV_CONTACT_ID_R3I   1 ; - ! Road surface ID for tire contact
 SV_CONTACT_ID_R3O   1 ; - ! Road surface ID for tire contact
-SV_CONTACT_STA_L1I 19.92885971 ; m ! Road path station for tire contact
+SV_CONTACT_STA_L1I 20.00136569 ; m ! Road path station for tire contact
 SV_CONTACT_STA_L1O 3.537350901e-005 ; m ! Road path station for tire contact
-SV_CONTACT_STA_L2I 21.85798925 ; m ! Road path station for tire contact
-SV_CONTACT_STA_L2O 21.58807501 ; m ! Road path station for tire contact
-SV_CONTACT_STA_L3I 25.488864 ; m ! Road path station for tire contact
-SV_CONTACT_STA_L3O 25.21547528 ; m ! Road path station for tire contact
-SV_CONTACT_STA_R1I 21.69636603 ; m ! Road path station for tire contact
+SV_CONTACT_STA_L2I 21.92966211 ; m ! Road path station for tire contact
+SV_CONTACT_STA_L2O 21.65970441 ; m ! Road path station for tire contact
+SV_CONTACT_STA_L3I 25.55412903 ; m ! Road path station for tire contact
+SV_CONTACT_STA_L3O 25.28061587 ; m ! Road path station for tire contact
+SV_CONTACT_STA_R1I 21.76915662 ; m ! Road path station for tire contact
 SV_CONTACT_STA_R1O 3.537350901e-005 ; m ! Road path station for tire contact
-SV_CONTACT_STA_R2I 23.21017251 ; m ! Road path station for tire contact
-SV_CONTACT_STA_R2O 23.48008675 ; m ! Road path station for tire contact
-SV_CONTACT_STA_R3I 26.85845331 ; m ! Road path station for tire contact
-SV_CONTACT_STA_R3O 27.13184203 ; m ! Road path station for tire contact
+SV_CONTACT_STA_R2I 23.28206312 ; m ! Road path station for tire contact
+SV_CONTACT_STA_R2O 23.55202082 ; m ! Road path station for tire contact
+SV_CONTACT_STA_R3I 26.92434168 ; m ! Road path station for tire contact
+SV_CONTACT_STA_R3O 27.19785483 ; m ! Road path station for tire contact
 SV_DAV_CL_OLD       0 ; rpm ! Clutch relative spin (previous time step)
 SV_DA_COL           0 ; deg/s ! ODE #49: Steering wheel angular rate
 SV_DA_IN_GR1        0 ; - ! ODE #53: Steering gear input speed for 1
@@ -6445,25 +6445,25 @@ SV_DZDY_R2O         0 ; - ! Ground dzdy for tire R2o
 SV_DZDY_R3I         0 ; - ! Ground dzdy for tire R3i
 SV_DZDY_R3O         0 ; - ! Ground dzdy for tire R3o
 SV_ENGINE_STATUS    1 ; - ! Engine running status, 1: running, 0: stall
-SV_FS_L1  17393.35925 ; N ! Force from L1 suspension spring
-SV_FS_L2  16105.41513 ; N ! Force from L2 suspension spring
-SV_FS_L3  18091.85501 ; N ! Force from L3 suspension spring
-SV_FS_R1  17296.08115 ; N ! Force from R1 suspension spring
-SV_FS_R2  15624.40531 ; N ! Force from R2 suspension spring
-SV_FS_R3  18027.32536 ; N ! Force from R3 suspension spring
+SV_FS_L1  17397.40896 ; N ! Force from L1 suspension spring
+SV_FS_L2  16106.40561 ; N ! Force from L2 suspension spring
+SV_FS_L3  18089.26864 ; N ! Force from L3 suspension spring
+SV_FS_R1  17296.17005 ; N ! Force from R1 suspension spring
+SV_FS_R2  15624.04282 ; N ! Force from R2 suspension spring
+SV_FS_R3  18028.82579 ; N ! Force from R3 suspension spring
 SV_FUEL             0 ; kg ! ODE #47: Mass of fuel consumed
-SV_FX_SM_L1 31.44581448 ; N ! Tire force in sprung-mass X for wheel L1
-SV_FX_SM_L2 -16.50114603 ; N ! Tire force in sprung-mass X for wheel L2
-SV_FX_SM_L3 -111.1117529 ; N ! Tire force in sprung-mass X for wheel L3
-SV_FX_SM_R1 38.02333941 ; N ! Tire force in sprung-mass X for wheel R1
-SV_FX_SM_R2 -4.962819238 ; N ! Tire force in sprung-mass X for wheel R2
-SV_FX_SM_R3 -110.2219658 ; N ! Tire force in sprung-mass X for wheel R3
-SV_FY_SM_L1 -467.5740094 ; N ! Tire force in sprung-mass Y for wheel L1
-SV_FY_SM_L2 129.7084006 ; N ! Tire force in sprung-mass Y for wheel L2
-SV_FY_SM_L3 127.3113155 ; N ! Tire force in sprung-mass Y for wheel L3
-SV_FY_SM_R1 -121.5817102 ; N ! Tire force in sprung-mass Y for wheel R1
-SV_FY_SM_R2 128.6286286 ; N ! Tire force in sprung-mass Y for wheel R2
-SV_FY_SM_R3 127.6494781 ; N ! Tire force in sprung-mass Y for wheel R3
+SV_FX_SM_L1 22.82827619 ; N ! Tire force in sprung-mass X for wheel L1
+SV_FX_SM_L2 -16.32281162 ; N ! Tire force in sprung-mass X for wheel L2
+SV_FX_SM_L3 -110.8948535 ; N ! Tire force in sprung-mass X for wheel L3
+SV_FX_SM_R1 29.41843102 ; N ! Tire force in sprung-mass X for wheel R1
+SV_FX_SM_R2 -4.846390292 ; N ! Tire force in sprung-mass X for wheel R2
+SV_FX_SM_R3 -110.0279628 ; N ! Tire force in sprung-mass X for wheel R3
+SV_FY_SM_L1 -464.0837276 ; N ! Tire force in sprung-mass Y for wheel L1
+SV_FY_SM_L2 130.5000136 ; N ! Tire force in sprung-mass Y for wheel L2
+SV_FY_SM_L3 130.0011194 ; N ! Tire force in sprung-mass Y for wheel L3
+SV_FY_SM_R1 -118.3458176 ; N ! Tire force in sprung-mass Y for wheel R1
+SV_FY_SM_R2 129.4209719 ; N ! Tire force in sprung-mass Y for wheel R2
+SV_FY_SM_R3 130.3735544 ; N ! Tire force in sprung-mass Y for wheel R3
 SV_F_BOOST_A1       0 ; N ! Boost force for rack
 SV_F_BOOST_A2       0 ; N ! Boost force for rack
 SV_F_BOOST_A3       0 ; N ! Boost force for rack
@@ -6489,12 +6489,12 @@ SV_IVERR            0 ; m ! ODE #152: Speed controller state: integral of [targe
 SV_I_GEAR_SHIFT  0.37 ; kg-m2 ! Transmission gear inertia modulated by gear shift
 SV_I_GEAR_SHIFT_START 0 ; kg-m2 ! Gear spin inertia in when automatic gear shift
                         ! started with T.C.
-SV_JNCR_A1 -0.0002240612125 ; m/s ! ODE #138: Jounce rate of axle 1
-SV_JNCR_A2 9.604240805e-006 ; m/s ! ODE #142: Jounce rate of axle 2
-SV_JNCR_A3 1.825674049e-005 ; m/s ! ODE #134: Jounce rate of axle 3
-SV_JNC_A1 0.009692586326 ; m ! ODE #25: Jounce of axle 1
-SV_JNC_A2 0.01273045578 ; m ! ODE #37: Jounce of axle 2
-SV_JNC_A3 -6.839126661e-006 ; m ! ODE #13: Jounce of axle 3
+SV_JNCR_A1 -0.0002067471235 ; m/s ! ODE #138: Jounce rate of axle 1
+SV_JNCR_A2 2.294381572e-006 ; m/s ! ODE #142: Jounce rate of axle 2
+SV_JNCR_A3 1.165910484e-005 ; m/s ! ODE #134: Jounce rate of axle 3
+SV_JNC_A1 0.009702638844 ; m ! ODE #25: Jounce of axle 1
+SV_JNC_A2 0.01273159268 ; m ! ODE #37: Jounce of axle 2
+SV_JNC_A3 -6.301744887e-006 ; m ! ODE #13: Jounce of axle 3
 SV_LK_CLUTCH        0 ; - ! Clutch lockup state
 SV_LK_WHL_L1        0 ; - ! Wheel L1 lockup state
 SV_LK_WHL_L2        0 ; - ! Wheel L2 lockup state
@@ -6503,18 +6503,18 @@ SV_LK_WHL_R1        0 ; - ! Wheel R1 lockup state
 SV_LK_WHL_R2        0 ; - ! Wheel R2 lockup state
 SV_LK_WHL_R3        0 ; - ! Wheel R3 lockup state
 SV_LOCKED_CLUTCH_NEUTRAL_OLD 0 ; - ! Was clutch locked while in neutral?
-SV_MY_BRK_L1 -25.46964904 ; N-m ! Spin moment for wheel L1
-SV_MY_BRK_L2 -0.69342182 ; N-m ! Spin moment for wheel L2
-SV_MY_BRK_L3 -3.044962541 ; N-m ! Spin moment for wheel L3
-SV_MY_BRK_R1 -28.76855193 ; N-m ! Spin moment for wheel R1
-SV_MY_BRK_R2 -6.560731033 ; N-m ! Spin moment for wheel R2
-SV_MY_BRK_R3 -4.031412991 ; N-m ! Spin moment for wheel R3
-SV_MZ_WHEEL_L1 36.98859782 ; N-m ! Tire MZ for wheel L1
-SV_MZ_WHEEL_L2 -6.761775851 ; N-m ! Tire MZ for wheel L2
-SV_MZ_WHEEL_L3 -6.681270473 ; N-m ! Tire MZ for wheel L3
-SV_MZ_WHEEL_R1 9.823111305 ; N-m ! Tire MZ for wheel R1
-SV_MZ_WHEEL_R2 -6.699836856 ; N-m ! Tire MZ for wheel R2
-SV_MZ_WHEEL_R3 -6.736121659 ; N-m ! Tire MZ for wheel R3
+SV_MY_BRK_L1 -21.10490138 ; N-m ! Spin moment for wheel L1
+SV_MY_BRK_L2 -0.8144669718 ; N-m ! Spin moment for wheel L2
+SV_MY_BRK_L3 -3.145648057 ; N-m ! Spin moment for wheel L3
+SV_MY_BRK_R1 -24.41341427 ; N-m ! Spin moment for wheel R1
+SV_MY_BRK_R2 -6.650928761 ; N-m ! Spin moment for wheel R2
+SV_MY_BRK_R3 -4.14182503 ; N-m ! Spin moment for wheel R3
+SV_MZ_WHEEL_L1 36.72805704 ; N-m ! Tire MZ for wheel L1
+SV_MZ_WHEEL_L2 -6.794634324 ; N-m ! Tire MZ for wheel L2
+SV_MZ_WHEEL_L3 -6.817477355 ; N-m ! Tire MZ for wheel L3
+SV_MZ_WHEEL_R1 9.584890802 ; N-m ! Tire MZ for wheel R1
+SV_MZ_WHEEL_R2 -6.732817052 ; N-m ! Tire MZ for wheel R2
+SV_MZ_WHEEL_R3 -6.876431082 ; N-m ! Tire MZ for wheel R3
 SV_M_BOOST_A1       0 ; N-m ! Boost torque for recirc. ball
 SV_M_BOOST_A2       0 ; N-m ! Boost torque for recirc. ball
 SV_M_BOOST_A3       0 ; N-m ! Boost torque for recirc. ball
@@ -6538,10 +6538,10 @@ SV_M_CL_RF_CAP_DYN 600 ; N-m ! ODE #121: 1st drive axle, right twin clutch capac
                        ! (dynamic)
 SV_M_CL_RR_CAP_DYN 600 ; N-m ! ODE #123: 2nd drive axle, right twin clutch capacity
                        ! (dynamic)
-SV_M_COL_SUM 2.606676504 ; N-m ! Sum of the steering column moments
+SV_M_COL_SUM 2.577384661 ; N-m ! Sum of the steering column moments
 SV_M_D_COL         -0 ; N-m ! Column moment due to damping
-SV_M_GEAR_SUM_1 2.606676504 ; N-m ! sum of all moments on steering input gear
-SV_M_GEAR_SUM_2 -13.45811947 ; N-m ! sum of all moments on steering input gear
+SV_M_GEAR_SUM_1 2.577384661 ; N-m ! sum of all moments on steering input gear
+SV_M_GEAR_SUM_2 -13.52417597 ; N-m ! sum of all moments on steering input gear
 SV_M_GEAR_SUM_3     0 ; N-m ! sum of all moments on steering input gear
 SV_M_HYS_COL        0 ; N-m ! Column moment due to friction
 SV_M_HYS_COL_OLD    0 ; N-m ! Steering column friction at previous time step
@@ -6554,35 +6554,35 @@ SV_M_HYS_GEAR_OLD_2 0 ; N-m ! Friction torque for recirc. ball from previous tim
                       ! step
 SV_M_HYS_GEAR_OLD_3 0 ; N-m ! Friction torque for recirc. ball from previous time
                       ! step
-SV_M_KP_L1 -127.1160432 ; N-m ! Kingpin moment for wheel L1
-SV_M_KP_L2 -6.761775851 ; N-m ! Kingpin moment for wheel L2
-SV_M_KP_L3 -6.681270473 ; N-m ! Kingpin moment for wheel L3
-SV_M_KP_R1 198.5712973 ; N-m ! Kingpin moment for wheel R1
-SV_M_KP_R2 -6.699836856 ; N-m ! Kingpin moment for wheel R2
-SV_M_KP_R3 -6.736121659 ; N-m ! Kingpin moment for wheel R3
-SV_M_KP_SUM_1 71.45525401 ; N-m ! Kingpin moment sum for axle 1
-SV_M_KP_SUM_2 -13.46161271 ; N-m ! Kingpin moment sum for axle 2
-SV_M_KP_SUM_3 -13.41739213 ; N-m ! Kingpin moment sum for axle 3
+SV_M_KP_L1 -126.8615398 ; N-m ! Kingpin moment for wheel L1
+SV_M_KP_L2 -6.794634324 ; N-m ! Kingpin moment for wheel L2
+SV_M_KP_L3 -6.817477355 ; N-m ! Kingpin moment for wheel L3
+SV_M_KP_R1 197.4915599 ; N-m ! Kingpin moment for wheel R1
+SV_M_KP_R2 -6.732817052 ; N-m ! Kingpin moment for wheel R2
+SV_M_KP_R3 -6.876431082 ; N-m ! Kingpin moment for wheel R3
+SV_M_KP_SUM_1 70.63002006 ; N-m ! Kingpin moment sum for axle 1
+SV_M_KP_SUM_2 -13.52745138 ; N-m ! Kingpin moment sum for axle 2
+SV_M_KP_SUM_3 -13.69390844 ; N-m ! Kingpin moment sum for axle 3
 SV_M_PARK_OLD_L1    0 ; N-m ! Kingpin steer park torque axle 1, L wheel
 SV_M_PARK_OLD_L2    0 ; N-m ! Kingpin steer park torque axle 2, L wheel
 SV_M_PARK_OLD_L3    0 ; N-m ! Kingpin steer park torque axle 3, L wheel
 SV_M_PARK_OLD_R1    0 ; N-m ! Kingpin steer park torque axle 1, R wheel
 SV_M_PARK_OLD_R2    0 ; N-m ! Kingpin steer park torque axle 2, R wheel
 SV_M_PARK_OLD_R3    0 ; N-m ! Kingpin steer park torque axle 3, R wheel
-SV_M_PITMAN_L1 -127.6025305 ; N-m ! Moment at pitman arm due to tie rod
-SV_M_PITMAN_L2 -6.759925891 ; N-m ! Moment at pitman arm due to tie rod
+SV_M_PITMAN_L1 -127.3364405 ; N-m ! Moment at pitman arm due to tie rod
+SV_M_PITMAN_L2 -6.792895162 ; N-m ! Moment at pitman arm due to tie rod
 SV_M_PITMAN_L3      0 ; N-m ! Moment at pitman arm due to tie rod
-SV_M_PITMAN_R1 202.6748138 ; N-m ! Moment at pitman arm due to tie rod
-SV_M_PITMAN_R2 -6.698193577 ; N-m ! Moment at pitman arm due to tie rod
+SV_M_PITMAN_R1 201.5651188 ; N-m ! Moment at pitman arm due to tie rod
+SV_M_PITMAN_R2 -6.731280805 ; N-m ! Moment at pitman arm due to tie rod
 SV_M_PITMAN_R3      0 ; N-m ! Moment at pitman arm due to tie rod
 SV_M_STR_IN         0 ; N-m ! Internal input torque in open loop torque control
-SV_M_STR_WHL 2.852678306 ; N-m ! Handwheel torque to driver
+SV_M_STR_WHL 2.819842543 ; N-m ! Handwheel torque to driver
 SV_M_TBAR           0 ; N-m ! T-bar moment from table, applied to column and gear
 SV_M_TBAR_VIS       0 ; N-m ! Tbar damping moment, applied to column and gear
 SV_M_VIS_G_A1      -0 ; N-m ! Damping torque for recirc. ball
 SV_M_VIS_G_A2      -0 ; N-m ! Damping torque for recirc. ball
 SV_M_VIS_G_A3       0 ; N-m ! Damping torque for recirc. ball
-SV_M_X_H1 90.99770865 ; N-m ! Hitch_1 roll moment
+SV_M_X_H1 88.51155843 ; N-m ! Hitch_1 roll moment
 SV_M_Y_H1           0 ; N-m ! Hitch_1 pitch moment
 SV_M_Z_H1           0 ; N-m ! Hitch_1 articulation moment
 SV_N_START_CROSS    0 ; - ! Count of start-crossings on driver path; used only when
@@ -6593,21 +6593,21 @@ SV_PBK_L3           0 ; MPa ! ODE #94: L3 brake actuator pressure
 SV_PBK_R1           0 ; MPa ! ODE #91: R1 brake actuator pressure
 SV_PBK_R2           0 ; MPa ! ODE #93: R2 brake actuator pressure
 SV_PBK_R3           0 ; MPa ! ODE #95: R3 brake actuator pressure
-SV_PITCH -0.203375963 ; deg ! ODE #5: Pitch of sprung mass of unit 1
-SV_PITCH_H1 0.0009099770865 ; deg ! ODE #8: Relative pitch for unit 2
-SV_POS_GEAR_OLD_A1 -0.0005693547353 ; - ! Steering gear position at previous time
+SV_PITCH -0.2031931153 ; deg ! ODE #5: Pitch of sprung mass of unit 1
+SV_PITCH_H1 0.0008851155843 ; deg ! ODE #8: Relative pitch for unit 2
+SV_POS_GEAR_OLD_A1 -0.0003888244267 ; - ! Steering gear position at previous time
                                     ! step
 SV_POS_GEAR_OLD_A2  0 ; - ! Steering gear position at previous time step
 SV_POS_GEAR_OLD_A3  0 ; - ! Steering gear position at previous time step
-SV_POS_GR_A1 -0.0005693547353 ; - ! ODE #50: Steering gear output position for 1
+SV_POS_GR_A1 -0.0003888244267 ; - ! ODE #50: Steering gear output position for 1
 SV_POS_GR_A2        0 ; - ! ODE #55: Steering gear output position for 2
 SV_POS_GR_A3        0 ; - ! ODE #60: Steering gear output position for 3
 SV_RGEAR_CVT        0 ; - ! ODE #105: Delayed CVT gear ratio
-SV_ROLL 0.01340489069 ; deg ! ODE #6: Roll (Euler) of sprung mass of unit 1
-SV_ROLL_A1 -0.01787034328 ; deg ! ODE #24: Roll of axle 1
-SV_ROLL_A2 -0.01430240002 ; deg ! ODE #36: Roll of axle 2
-SV_ROLL_A3 -0.01003867837 ; deg ! ODE #12: Roll of axle 3
-SV_ROLL_H1 0.265045864 ; deg ! ODE #7: Relative roll for unit 2
+SV_ROLL 0.01393165568 ; deg ! ODE #6: Roll (Euler) of sprung mass of unit 1
+SV_ROLL_A1 -0.01826525774 ; deg ! ODE #24: Roll of axle 1
+SV_ROLL_A2 -0.01481099718 ; deg ! ODE #36: Roll of axle 2
+SV_ROLL_A3 -0.01038949037 ; deg ! ODE #12: Roll of axle 3
+SV_ROLL_H1 0.2648677382 ; deg ! ODE #7: Relative roll for unit 2
 SV_ROTXCMP_L1       0 ; deg ! ODE #28: Compl. camber of wheel L1
 SV_ROTXCMP_L2       0 ; deg ! ODE #40: Compl. camber of wheel L2
 SV_ROTXCMP_L3       0 ; deg ! ODE #16: Compl. camber of wheel L3
@@ -6615,18 +6615,18 @@ SV_ROTXCMP_R1       0 ; deg ! ODE #31: Compl. camber of wheel R1
 SV_ROTXCMP_R2       0 ; deg ! ODE #43: Compl. camber of wheel R2
 SV_ROTXCMP_R3       0 ; deg ! ODE #19: Compl. camber of wheel R3
 SV_ROT_ENG          0 ; rev ! ODE #46: Engine crankshaft rotation
-SV_ROT_L1 31.56612946 ; rev ! ODE #30: Rotation of axle 1, L wheel
-SV_ROT_L2  31.4202871 ; rev ! ODE #42: Rotation of axle 2, L wheel
-SV_ROT_L3  30.6582027 ; rev ! ODE #18: Rotation of axle 3, L wheel
+SV_ROT_L1 31.51216005 ; rev ! ODE #30: Rotation of axle 1, L wheel
+SV_ROT_L2 31.36778328 ; rev ! ODE #42: Rotation of axle 2, L wheel
+SV_ROT_L3 30.60605038 ; rev ! ODE #18: Rotation of axle 3, L wheel
 SV_ROT_LK_L1        0 ; rev ! Wheel L1 rotation in 'locked' mode
 SV_ROT_LK_L2        0 ; rev ! Wheel L2 rotation in 'locked' mode
 SV_ROT_LK_L3        0 ; rev ! Wheel L3 rotation in 'locked' mode
 SV_ROT_LK_R1        0 ; rev ! Wheel R1 rotation in 'locked' mode
 SV_ROT_LK_R2        0 ; rev ! Wheel R2 rotation in 'locked' mode
 SV_ROT_LK_R3        0 ; rev ! Wheel R3 rotation in 'locked' mode
-SV_ROT_R1 32.87507965 ; rev ! ODE #33: Rotation of axle 1, R wheel
-SV_ROT_R2 32.63181973 ; rev ! ODE #45: Rotation of axle 2, R wheel
-SV_ROT_R3 31.85626244 ; rev ! ODE #21: Rotation of axle 3, R wheel
+SV_ROT_R1 32.82095705 ; rev ! ODE #33: Rotation of axle 1, R wheel
+SV_ROT_R2 32.57914556 ; rev ! ODE #45: Rotation of axle 2, R wheel
+SV_ROT_R3 31.80361169 ; rev ! ODE #21: Rotation of axle 3, R wheel
 SV_ROT_SHAFT_1      0 ; rev ! ODE #98: Rotation of driveshaft to 1st drive axle
 SV_ROT_SHAFT_2      0 ; rev ! ODE #99: Rotation of driveshaft to 2nd drive axle
 SV_ROT_SHAFT_3      0 ; rev ! ODE #100: Rotation of driveshaft to front transfer
@@ -6649,90 +6649,90 @@ SV_R_GEAR           0 ; - ! Transmission gear ratio
 SV_R_GEAR_SHIFT  7.59 ; - ! Transmission gear ratio modulated by gear shift
 SV_R_GEAR_SHIFT_START 0 ; - ! Gear ratio in when automatic gear shift started with
                         ! T.C.
-SV_R_L1I 0.4993737834 ; m ! Deflected radius for tire L1i
-SV_R_L1O 0.4993737834 ; m ! Deflected radius for tire L1o
-SV_R_L2I  0.510054928 ; m ! Deflected radius for tire L2i
-SV_R_L2O  0.510050072 ; m ! Deflected radius for tire L2o
-SV_R_L3I 0.5092231023 ; m ! Deflected radius for tire L3i
-SV_R_L3O 0.5092384533 ; m ! Deflected radius for tire L3o
-SV_R_R1I 0.4995319945 ; m ! Deflected radius for tire R1i
-SV_R_R1O 0.4995319945 ; m ! Deflected radius for tire R1o
-SV_R_R2I 0.5100792548 ; m ! Deflected radius for tire R2i
-SV_R_R2O 0.5100841107 ; m ! Deflected radius for tire R2o
-SV_R_R3I 0.5091461986 ; m ! Deflected radius for tire R3i
-SV_R_R3O 0.5091308476 ; m ! Deflected radius for tire R3o
+SV_R_L1I 0.4993736949 ; m ! Deflected radius for tire L1i
+SV_R_L1O 0.4993736949 ; m ! Deflected radius for tire L1o
+SV_R_L2I  0.510055003 ; m ! Deflected radius for tire L2i
+SV_R_L2O 0.5100502454 ; m ! Deflected radius for tire L2o
+SV_R_L3I 0.5092250693 ; m ! Deflected radius for tire L3i
+SV_R_L3O 0.5092410462 ; m ! Deflected radius for tire L3o
+SV_R_R1I 0.4995272346 ; m ! Deflected radius for tire R1i
+SV_R_R1O 0.4995272346 ; m ! Deflected radius for tire R1o
+SV_R_R2I 0.5100788374 ; m ! Deflected radius for tire R2i
+SV_R_R2O 0.5100835951 ; m ! Deflected radius for tire R2o
+SV_R_R3I 0.5091450299 ; m ! Deflected radius for tire R3i
+SV_R_R3O 0.5091290529 ; m ! Deflected radius for tire R3o
 SV_SHIFT_DELAY      0 ; - ! Is shifting delay in T.C. active?
-SV_SLIP_LAT_L1I 0.002589480408 ; - ! ODE #65: Lagged tangent of lateral slip for
+SV_SLIP_LAT_L1I 0.002570681023 ; - ! ODE #65: Lagged tangent of lateral slip for
                                ! tire L1i
 SV_SLIP_LAT_L1O     0 ; - ! ODE #67: Lagged tangent of lateral slip for tire L1o
-SV_SLIP_LAT_L2I -0.0006569519191 ; - ! ODE #73: Lagged tangent of lateral slip for
+SV_SLIP_LAT_L2I -0.0006602624867 ; - ! ODE #73: Lagged tangent of lateral slip for
                                  ! tire L2i
-SV_SLIP_LAT_L2O -0.0006573450957 ; - ! ODE #75: Lagged tangent of lateral slip for
+SV_SLIP_LAT_L2O -0.0006606661633 ; - ! ODE #75: Lagged tangent of lateral slip for
                                  ! tire L2o
-SV_SLIP_LAT_L3I -0.0005975294181 ; - ! ODE #81: Lagged tangent of lateral slip for
+SV_SLIP_LAT_L3I -0.0006099457923 ; - ! ODE #81: Lagged tangent of lateral slip for
                                  ! tire L3i
-SV_SLIP_LAT_L3O -0.0005980909932 ; - ! ODE #83: Lagged tangent of lateral slip for
+SV_SLIP_LAT_L3O -0.0006105329593 ; - ! ODE #83: Lagged tangent of lateral slip for
                                  ! tire L3o
-SV_SLIP_LAT_R1I 0.0006988891009 ; - ! ODE #69: Lagged tangent of lateral slip for
+SV_SLIP_LAT_R1I 0.0006804438519 ; - ! ODE #69: Lagged tangent of lateral slip for
                                 ! tire R1i
 SV_SLIP_LAT_R1O     0 ; - ! ODE #71: Lagged tangent of lateral slip for tire R1o
-SV_SLIP_LAT_R2I -0.0006549914703 ; - ! ODE #77: Lagged tangent of lateral slip for
+SV_SLIP_LAT_R2I -0.0006582498033 ; - ! ODE #77: Lagged tangent of lateral slip for
                                  ! tire R2i
-SV_SLIP_LAT_R2O -0.0006546019714 ; - ! ODE #79: Lagged tangent of lateral slip for
+SV_SLIP_LAT_R2O -0.0006578499503 ; - ! ODE #79: Lagged tangent of lateral slip for
                                  ! tire R2o
-SV_SLIP_LAT_R3I -0.0005947318452 ; - ! ODE #85: Lagged tangent of lateral slip for
+SV_SLIP_LAT_R3I -0.0006070211209 ; - ! ODE #85: Lagged tangent of lateral slip for
                                  ! tire R3i
-SV_SLIP_LAT_R3O -0.0005941765326 ; - ! ODE #87: Lagged tangent of lateral slip for
+SV_SLIP_LAT_R3O -0.0006064406571 ; - ! ODE #87: Lagged tangent of lateral slip for
                                  ! tire R3o
-SV_SLIP_LONG_L1I -0.0001862775417 ; - ! ODE #66: Lagged longitudinal slip for tire
-                                  ! L1i
+SV_SLIP_LONG_L1I -0.000226048004 ; - ! ODE #66: Lagged longitudinal slip for tire
+                                 ! L1i
 SV_SLIP_LONG_L1O    0 ; - ! ODE #68: Lagged longitudinal slip for tire L1o
-SV_SLIP_LONG_L2I -0.0006046054609 ; - ! ODE #74: Lagged longitudinal slip for tire
+SV_SLIP_LONG_L2I -0.0006094622067 ; - ! ODE #74: Lagged longitudinal slip for tire
                                   ! L2i
-SV_SLIP_LONG_L2O -0.0001463723213 ; - ! ODE #76: Lagged longitudinal slip for tire
+SV_SLIP_LONG_L2O -0.0001392245868 ; - ! ODE #76: Lagged longitudinal slip for tire
                                   ! L2o
-SV_SLIP_LONG_L3I -0.000795761358 ; - ! ODE #82: Lagged longitudinal slip for tire
+SV_SLIP_LONG_L3I -0.000805978093 ; - ! ODE #82: Lagged longitudinal slip for tire
                                  ! L3i
-SV_SLIP_LONG_L3O 9.414151435e-005 ; - ! ODE #84: Lagged longitudinal slip for tire
-                                  ! L3o
-SV_SLIP_LONG_R1I -0.0001543873242 ; - ! ODE #70: Lagged longitudinal slip for tire
+SV_SLIP_LONG_L3O 0.0001062577686 ; - ! ODE #84: Lagged longitudinal slip for tire
+                                 ! L3o
+SV_SLIP_LONG_R1I -0.0001935183565 ; - ! ODE #70: Lagged longitudinal slip for tire
                                   ! R1i
 SV_SLIP_LONG_R1O    0 ; - ! ODE #72: Lagged longitudinal slip for tire R1o
-SV_SLIP_LONG_R2I -9.736002214e-005 ; - ! ODE #78: Lagged longitudinal slip for tire
+SV_SLIP_LONG_R2I -9.049412088e-005 ; - ! ODE #78: Lagged longitudinal slip for tire
                                    ! R2i
-SV_SLIP_LONG_R2O -0.0005533896992 ; - ! ODE #80: Lagged longitudinal slip for tire
+SV_SLIP_LONG_R2O -0.0005584697413 ; - ! ODE #80: Lagged longitudinal slip for tire
                                   ! R2o
-SV_SLIP_LONG_R3I 9.894970111e-005 ; - ! ODE #86: Lagged longitudinal slip for tire
-                                  ! R3i
-SV_SLIP_LONG_R3O -0.0007862541008 ; - ! ODE #88: Lagged longitudinal slip for tire
+SV_SLIP_LONG_R3I 0.0001109765358 ; - ! ODE #86: Lagged longitudinal slip for tire
+                                 ! R3i
+SV_SLIP_LONG_R3O -0.0007962902622 ; - ! ODE #88: Lagged longitudinal slip for tire
                                   ! R3o
-SV_SO_DIST 102.6772667 ; m ! ODE #89: Distance travelled, used to apply "wandering
+SV_SO_DIST 102.5072293 ; m ! ODE #89: Distance travelled, used to apply "wandering
                        ! profiles" to tires
 SV_SPEED_PREVIEW_SSTART 0 ; m ! Start station in path preview array
 SV_SPEED_PREVIEW_V_TARGET 0 ; km/h ! Target speed at SV_SPEED_PREVIEW_SSTART
-SV_STATION 20.81158093 ; m ! Station of vehicle on the current driver model path
-SV_STA_ROAD 20.81158093 ; m ! Station of vehicle on the current road reference path
-SV_STRC_L1 -1.012050619 ; - ! Steer / ground coefficient
-SV_STRC_L2 -0.9999999688 ; - ! Steer / ground coefficient
-SV_STRC_L3 -0.9999999847 ; - ! Steer / ground coefficient
-SV_STRC_R1 -1.012021322 ; - ! Steer / ground coefficient
-SV_STRC_R2 -0.9999999688 ; - ! Steer / ground coefficient
-SV_STRC_R3 -0.9999999847 ; - ! Steer / ground coefficient
+SV_STATION 20.8842274 ; m ! Station of vehicle on the current driver model path
+SV_STA_ROAD 20.8842274 ; m ! Station of vehicle on the current road reference path
+SV_STRC_L1 -1.012052729 ; - ! Steer / ground coefficient
+SV_STRC_L2 -0.9999999666 ; - ! Steer / ground coefficient
+SV_STRC_L3 -0.9999999836 ; - ! Steer / ground coefficient
+SV_STRC_R1 -1.01201928 ; - ! Steer / ground coefficient
+SV_STRC_R2 -0.9999999666 ; - ! Steer / ground coefficient
+SV_STRC_R3 -0.9999999836 ; - ! Steer / ground coefficient
 SV_STR_COL_OLD      0 ; deg ! Steering column angle (power steer) at previous time
                       ! step
-SV_STR_C_WRAP_A1 -0.001389145159 ; deg ! Steer due to wrap compliance for axle 1
+SV_STR_C_WRAP_A1 -0.001155321474 ; deg ! Steer due to wrap compliance for axle 1
 SV_STR_C_WRAP_A2   -0 ; deg ! Steer due to wrap compliance for axle 2
 SV_STR_C_WRAP_A3   -0 ; deg ! Steer due to wrap compliance for axle 3
 SV_STR_DM 12.50216821 ; deg ! Road-wheel steer from the driver model
-SV_STR_DM_OLD 213.4232585 ; deg ! Road-wheel steer from driver model at previous
+SV_STR_DM_OLD 212.5108344 ; deg ! Road-wheel steer from driver model at previous
                           ! time step
-SV_STR_KP_L1 0.01273309883 ; deg ! Kingpin steer angle axle 1, L wheel
+SV_STR_KP_L1 0.02331275547 ; deg ! Kingpin steer angle axle 1, L wheel
 SV_STR_KP_L2        0 ; deg ! Kingpin steer angle axle 2, L wheel
 SV_STR_KP_L3        0 ; deg ! Kingpin steer angle axle 3, L wheel
-SV_STR_KP_R1 0.1326769632 ; deg ! Kingpin steer angle axle 1, R wheel
+SV_STR_KP_R1 0.1427798452 ; deg ! Kingpin steer angle axle 1, R wheel
 SV_STR_KP_R2        0 ; deg ! Kingpin steer angle axle 2, R wheel
 SV_STR_KP_R3        0 ; deg ! Kingpin steer angle axle 3, R wheel
-SV_STR_L1 0.01273309883 ; deg ! ODE #29: Steer (total) of wheel L1
+SV_STR_L1 0.02331275547 ; deg ! ODE #29: Steer (total) of wheel L1
 SV_STR_L2           0 ; deg ! ODE #41: Steer (total) of wheel L2
 SV_STR_L3           0 ; deg ! ODE #17: Steer (total) of wheel L3
 SV_STR_OAL_R_WHL_L1 28.54311199 ; - ! Overall steer ratio for wheel_L1
@@ -6742,10 +6742,10 @@ SV_STR_OAL_R_WHL_R1 29.04689864 ; - ! Overall steer ratio for wheel_R1
 SV_STR_OAL_R_WHL_R2 0 ; - ! Overall steer ratio for wheel_R2
 SV_STR_OAL_R_WHL_R3 0 ; - ! Overall steer ratio for wheel_R3
 SV_STR_OL_D         0 ; deg/s ! Steering wheel angle from open loop control
-SV_STR_R1 0.1326769632 ; deg ! ODE #32: Steer (total) of wheel R1
+SV_STR_R1 0.1427798452 ; deg ! ODE #32: Steer (total) of wheel R1
 SV_STR_R2           0 ; deg ! ODE #44: Steer (total) of wheel R2
 SV_STR_R3           0 ; deg ! ODE #20: Steer (total) of wheel R3
-SV_STR_SUS_F 0.1044449 ; deg ! Front steer due to suspension effects
+SV_STR_SUS_F 0.1043113462 ; deg ! Front steer due to suspension effects
 SV_STR_SUS_R        0 ; deg ! Rear steer due to suspension effects
 SV_STR_SW_DM      360 ; deg ! Steering wheel angle from driver model
 SV_STR_SW_DM_OLD  360 ; deg ! Steering wheel angle from DM at previous time step
@@ -6757,117 +6757,117 @@ SV_TBT_A3           0 ; N-m ! ODE #64: Delayed t-bar torque for 3
 SV_THR_DEL          0 ; - ! ODE #112: Time delayed engine throttle
 SV_TH_AUTO_SHIFT    0 ; - ! Is throttle in auto control for a gear change?
 SV_T_SHIFT_START    0 ; s ! Time when automatic gear shift started
-SV_VXS    14.29588276 ; km/h ! ODE #124: Body-X speed of laden unit 1 sprung-mass CG
-SV_VYS  0.01102774383 ; m/s ! ODE #125: Body-Y speed of laden unit 1 sprung-mass CG
-SV_VZS -0.01375079851 ; m/s ! ODE #126: Body-Z speed of laden unit 1 sprung-mass CG
-SV_WHL_STR_C_L1 -0.03234433958 ; deg ! Left road wheel steer angle returned from C
+SV_VXS    14.29019931 ; km/h ! ODE #124: Body-X speed of laden unit 1 sprung-mass CG
+SV_VYS   0.0113949474 ; m/s ! ODE #125: Body-Y speed of laden unit 1 sprung-mass CG
+SV_VZS -0.01374525382 ; m/s ! ODE #126: Body-Z speed of laden unit 1 sprung-mass CG
+SV_WHL_STR_C_L1 -0.02208863563 ; deg ! Left road wheel steer angle returned from C
 SV_WHL_STR_C_L2     0 ; deg ! Left road wheel steer angle returned from C
 SV_WHL_STR_C_L3     0 ; deg ! Left road wheel steer angle returned from C
-SV_WHL_STR_C_R1 -0.03291521799 ; deg ! Right road wheel steer angle returned from C
+SV_WHL_STR_C_R1 -0.02247850061 ; deg ! Right road wheel steer angle returned from C
 SV_WHL_STR_C_R2     0 ; deg ! Right road wheel steer angle returned from C
 SV_WHL_STR_C_R3     0 ; deg ! Right road wheel steer angle returned from C
-SV_XO     20.81158093 ; m ! ODE #1: Global X coord. of sprung-mass origin of unit 1
-SV_X_GND_OLD 21.9919663 ; m ! X coord. of ground, sprung mass 1 (prev. time step)
-SV_X_GND_OLD_2 22.1665933 ; m ! X coord. of ground, sprung mass 2 (prev. time step)
+SV_XO      20.8842274 ; m ! ODE #1: Global X coord. of sprung-mass origin of unit 1
+SV_X_GND_OLD 22.06401685 ; m ! X coord. of ground, sprung mass 1 (prev. time step)
+SV_X_GND_OLD_2 22.23855442 ; m ! X coord. of ground, sprung mass 2 (prev. time step)
 SV_X_KC_AXLE_1      0 ; m ! ODE #22: Long. kinematic and compl. movement of axle 1
 SV_X_KC_AXLE_2      0 ; m ! ODE #34: Long. kinematic and compl. movement of axle 2
 SV_X_KC_AXLE_3      0 ; m ! ODE #10: Long. kinematic and compl. movement of axle 3
-SV_YAW    119.4609552 ; deg ! ODE #4: Yaw of sprung mass of unit 1
-SV_YO     67.81622496 ; m ! ODE #2: Global Y coord. of sprung-mass origin of unit 1
-SV_Y_GND_OLD 65.72657958 ; m ! Y coord. of ground, sprung mass 1 (prev. time step)
-SV_Y_GND_OLD_2 65.41740052 ; m ! Y coord. of ground, sprung mass 2 (prev. time step)
-SV_Y_KC_AXLE_1 1.653072807e-005 ; m ! ODE #23: Lat. kinematic and compl. movement of
+SV_YAW    119.4446169 ; deg ! ODE #4: Yaw of sprung mass of unit 1
+SV_YO     67.70329131 ; m ! ODE #2: Global Y coord. of sprung-mass origin of unit 1
+SV_Y_GND_OLD 65.61330939 ; m ! Y coord. of ground, sprung mass 1 (prev. time step)
+SV_Y_GND_OLD_2 65.30408376 ; m ! Y coord. of ground, sprung mass 2 (prev. time step)
+SV_Y_KC_AXLE_1 1.689603852e-005 ; m ! ODE #23: Lat. kinematic and compl. movement of
                                 ! axle 1
-SV_Y_KC_AXLE_2 -4.867803648e-005 ; m ! ODE #35: Lat. kinematic and compl. movement
+SV_Y_KC_AXLE_2 -5.040904034e-005 ; m ! ODE #35: Lat. kinematic and compl. movement
                                  ! of axle 2
-SV_Y_KC_AXLE_3 -3.416651445e-005 ; m ! ODE #11: Lat. kinematic and compl. movement
+SV_Y_KC_AXLE_3 -3.536049862e-005 ; m ! ODE #11: Lat. kinematic and compl. movement
                                  ! of axle 3
-SV_ZO  -0.02023641498 ; m ! ODE #3: Global Z coord. of sprung-mass origin of unit 1
+SV_ZO  -0.02024889661 ; m ! ODE #3: Global Z coord. of sprung-mass origin of unit 1
 SV_Z_GND_OLD        0 ; m ! Z coord. of ground, sprung mass 1 (prev. time step)
 SV_Z_GND_OLD_2      0 ; m ! Z coord. of ground, sprung mass 2 (prev. time step)
 
 !------------------------------------------------------------------------------------
 ! IMPORTED VARIABLES, RELATIONS TO NATIVE VARIABLES, INITIAL VALUES, and UNITS
 !------------------------------------------------------------------------------------
-IMPORT IMP_STEER_SW REPLACE -0.9395027533 ; deg ! #1. Steering wheel angle
-IMPORT IMP_MY_OUT_D1_L ADD 25.56987609 ; N-m ! #2. Left output shaft torque of 1st
+IMPORT IMP_STEER_SW REPLACE -0.6416063603 ; deg ! #1. Steering wheel angle
+IMPORT IMP_MY_OUT_D1_L ADD 22.40842372 ; N-m ! #2. Left output shaft torque of 1st
                                        ! drive-axle differential
-IMPORT IMP_MY_OUT_D1_R ADD 25.56987609 ; N-m ! #3. Right output shaft torque of 1st
+IMPORT IMP_MY_OUT_D1_R ADD 22.40842372 ; N-m ! #3. Right output shaft torque of 1st
                                        ! drive-axle differential
 IMPORT IMP_MX_EXT ADD -0 ; N-m ! #4. User defined [sx] moment on sprung mass from
                          ! inertial reference frame
-IMPORT IMP_MYBK_L1 REPLACE 0.04325223174 ; N-m ! #5. L1 brake moment
-IMPORT IMP_MYBK_R1 REPLACE 0.04325223174 ; N-m ! #6. R1 brake moment
-IMPORT IMP_MYBK_L2 REPLACE 0.0722621406 ; N-m ! #7. L2 brake moment
-IMPORT IMP_MYBK_R2 REPLACE 0.0722621406 ; N-m ! #8. R2 brake moment
-IMPORT IMP_MYBK_L3 REPLACE 0.04516383788 ; N-m ! #9. L3 brake moment
-IMPORT IMP_MYBK_R3 REPLACE 0.04516383788 ; N-m ! #10. R3 brake moment
+IMPORT IMP_MYBK_L1 REPLACE 0.03955732656 ; N-m ! #5. L1 brake moment
+IMPORT IMP_MYBK_R1 REPLACE 0.03955732656 ; N-m ! #6. R1 brake moment
+IMPORT IMP_MYBK_L2 REPLACE 0.0650480235 ; N-m ! #7. L2 brake moment
+IMPORT IMP_MYBK_R2 REPLACE 0.0650480235 ; N-m ! #8. R2 brake moment
+IMPORT IMP_MYBK_L3 REPLACE 0.04065501469 ; N-m ! #9. L3 brake moment
+IMPORT IMP_MYBK_R3 REPLACE 0.04065501469 ; N-m ! #10. R3 brake moment
 
 !------------------------------------------------------------------------------------
 ! EXPORTED VARIABLES
 !------------------------------------------------------------------------------------
-EXPORT KAPPLL1I -0.0001862775417 ! #1. Long. slip (lagged), tire L1i (-)
-EXPORT KAPPLR1I -0.0001543873242 ! #2. Long. slip (lagged), tire R1i (-)
-EXPORT KAPPLL2I -0.0006046054609 ! #3. Long. slip (lagged), tire L2i (-)
-EXPORT KAPPLR2I -9.736002214e-005 ! #4. Long. slip (lagged), tire R2i (-)
-EXPORT KAPPLL3I -0.000795761358 ! #5. Long. slip (lagged), tire L3i (-)
-EXPORT KAPPLR3I 9.894970111e-005 ! #6. Long. slip (lagged), tire R3i (-)
-EXPORT ALPHLL1I 0.1483659669 ! #7. Lateral slip (lagged), tire L1i (deg)
-EXPORT ALPHLR1I 0.04004338931 ! #8. Lateral slip (lagged), tire R1i (deg)
-EXPORT ALPHLL2I -0.03764056689 ! #9. Lateral slip (lagged), tire L2i (deg)
-EXPORT ALPHLR2I -0.0375282415 ! #10. Lateral slip (lagged), tire R2i (deg)
-EXPORT ALPHLL3I -0.03423590972 ! #11. Lateral slip (lagged), tire L3i (deg)
-EXPORT ALPHLR3I -0.03407562065 ! #12. Lateral slip (lagged), tire R3i (deg)
-EXPORT ART_H -1.333319823 ! #13. Hitch articulation (deg)
-EXPORT FZ_A1 40272.33759 ! #14. Axle 1 vertical tire force (N)
-EXPORT FZ_A2 38937.00182 ! #15. Axle 2 vertical tire force (N)
-EXPORT FZ_A3 42396.17029 ! #16. Axle 3 vertical tire force (N)
-EXPORT VX 14.29604815 ! #17. Longitudinal speed, unit 1 (km/h)
-EXPORT VY 0.03546118239 ! #18. Lateral speed, unit 1 (km/h)
-EXPORT AVZ 0.3184155174 ! #19. Yaw rate (body-fixed), unit 1 (deg/s)
-EXPORT AVZ_2 0.6496150697 ! #20. Yaw rate (body-fixed), unit 2 (deg/s)
-EXPORT STATION 20.81158093 ! #21. Station (path) at vehicle origin (m)
-EXPORT YO 67.81622496 ! #22. Y coordinate, unit 1 origin (m)
-EXPORT FX_A1 -73.87801148 ! #23. Axle 1 longitudinal tire force (N)
-EXPORT FX_A2 -159.6747045 ! #24. Axle 2 longitudinal tire force (N)
-EXPORT FX_A3 -175.466922 ! #25. Axle 3 longitudinal tire force (N)
-EXPORT FY_A1 -598.4917214 ! #26. Axle 1 lateral tire force (N)
-EXPORT FY_A2 249.2272713 ! #27. Axle 2 lateral tire force (N)
-EXPORT FY_A3 245.4332548 ! #28. Axle 3 lateral tire force (N)
-EXPORT LAT_VEH -33.3540765 ! #29. Vehicle lateral distance to path (m)
+EXPORT KAPPLL1I -0.000226048004 ! #1. Long. slip (lagged), tire L1i (-)
+EXPORT KAPPLR1I -0.0001935183565 ! #2. Long. slip (lagged), tire R1i (-)
+EXPORT KAPPLL2I -0.0006094622067 ! #3. Long. slip (lagged), tire L2i (-)
+EXPORT KAPPLR2I -9.049412088e-005 ! #4. Long. slip (lagged), tire R2i (-)
+EXPORT KAPPLL3I -0.000805978093 ! #5. Long. slip (lagged), tire L3i (-)
+EXPORT KAPPLR3I 0.0001109765358 ! #6. Long. slip (lagged), tire R3i (-)
+EXPORT ALPHLL1I 0.1472888487 ! #7. Lateral slip (lagged), tire L1i (deg)
+EXPORT ALPHLR1I 0.03898655489 ! #8. Lateral slip (lagged), tire R1i (deg)
+EXPORT ALPHLL2I -0.03783024836 ! #9. Lateral slip (lagged), tire L2i (deg)
+EXPORT ALPHLR2I -0.03771493015 ! #10. Lateral slip (lagged), tire R2i (deg)
+EXPORT ALPHLL3I -0.0349473153 ! #11. Lateral slip (lagged), tire L3i (deg)
+EXPORT ALPHLR3I -0.03477974403 ! #12. Lateral slip (lagged), tire R3i (deg)
+EXPORT ART_H -1.365804357 ! #13. Hitch articulation (deg)
+EXPORT FZ_A1 40277.08908 ! #14. Axle 1 vertical tire force (N)
+EXPORT FZ_A2 38937.67277 ! #15. Axle 2 vertical tire force (N)
+EXPORT FZ_A3 42394.60569 ! #16. Axle 3 vertical tire force (N)
+EXPORT VX 14.29035821 ! #17. Longitudinal speed, unit 1 (km/h)
+EXPORT VY 0.03667677466 ! #18. Lateral speed, unit 1 (km/h)
+EXPORT AVZ 0.3275195463 ! #19. Yaw rate (body-fixed), unit 1 (deg/s)
+EXPORT AVZ_2 0.6655794101 ! #20. Yaw rate (body-fixed), unit 2 (deg/s)
+EXPORT STATION 20.8842274 ! #21. Station (path) at vehicle origin (m)
+EXPORT YO 67.70329131 ! #22. Y coordinate, unit 1 origin (m)
+EXPORT FX_A1 -91.08938847 ! #23. Axle 1 longitudinal tire force (N)
+EXPORT FX_A2 -159.2580572 ! #24. Axle 2 longitudinal tire force (N)
+EXPORT FX_A3 -175.0399744 ! #25. Axle 3 longitudinal tire force (N)
+EXPORT FY_A1 -592.098809 ! #26. Axle 1 lateral tire force (N)
+EXPORT FY_A2 250.4530844 ! #27. Axle 2 lateral tire force (N)
+EXPORT FY_A3 250.5023137 ! #28. Axle 3 lateral tire force (N)
+EXPORT LAT_VEH -33.28172131 ! #29. Vehicle lateral distance to path (m)
 EXPORT CL_STAT      0 ! #30. Clutch locked state (-)
-EXPORT AY -0.005210593944 ! #31. Lateral acceleration, unit 1 (g)
-EXPORT AY_2 0.002882375437 ! #32. Lateral acceleration, unit 2 (g)
-EXPORT YO_2 65.41740052 ! #33. Y coordinate, unit 2 origin (m)
-EXPORT AVY_W_L1 -0.008735784988 ! #34. Pitch rate, wheel L1 (deg/s)
-EXPORT AVY_W_L2 -0.008723526536 ! #35. Pitch rate, wheel L2 (deg/s)
-EXPORT AVY_W_L3 -0.001018050132 ! #36. Pitch rate, wheel L3 (deg/s)
-EXPORT AVY_W_R1 -0.008664456725 ! #37. Pitch rate, wheel R1 (deg/s)
-EXPORT AVY_W_R2 -0.008723526536 ! #38. Pitch rate, wheel R2 (deg/s)
-EXPORT AVY_W_R3 -0.001018050132 ! #39. Pitch rate, wheel R3 (deg/s)
-EXPORT ROLL 0.01340480624 ! #40. Roll, unit 1 (deg)
-EXPORT AVX -0.04229421743 ! #41. Roll rate (body-fixed), unit 1 (deg/s)
-EXPORT ROLL_2 0.01287592773 ! #42. Roll, unit 2 (deg)
-EXPORT AVX_2 -0.03830588338 ! #43. Roll rate (body-fixed), unit 2 (deg/s)
-EXPORT STEER_SW -0.9395027533 ! #44. Steering wheel angle (deg)
-EXPORT BETA_2 0.4531964058 ! #45. Unit 2 slip angle (deg)
-EXPORT FY_H -52.64051508 ! #46. Hitch Y force on unit 2 (N)
-EXPORT STEER_L1 0.01273309945 ! #47. Wheel steer L1 (deg)
-EXPORT STEER_R1 0.1326769696 ! #48. Wheel steer R1 (deg)
-EXPORT YAW 119.4609552 ! #49. Yaw, unit 1 (deg)
-EXPORT XO 20.81158093 ! #50. X coordinate, unit 1 origin (m)
-EXPORT AVY_L1 74.24297224 ! #51. Wheel L1 spin (rpm)
-EXPORT AVY_R1 74.45689249 ! #52. Wheel R1 spin (rpm)
-EXPORT AVY_L2 74.2332935 ! #53. Wheel L2 spin (rpm)
-EXPORT AVY_R2 74.43088449 ! #54. Wheel R2 spin (rpm)
-EXPORT AVY_L3 74.11107572 ! #55. Wheel L3 spin (rpm)
-EXPORT AVY_R3 74.50699176 ! #56. Wheel R3 spin (rpm)
-EXPORT FZ_L1 20213.69224 ! #57. Wheel L1 vertical force (N)
-EXPORT FZ_R1 20058.64535 ! #58. Wheel R1 vertical force (N)
-EXPORT FZ_L2 19497.10002 ! #59. Wheel L2 vertical force (N)
-EXPORT FZ_R2 19439.9018 ! #60. Wheel R2 vertical force (N)
-EXPORT FZ_L3 21107.67551 ! #61. Wheel L3 vertical force (N)
-EXPORT FZ_R3 21288.49478 ! #62. Wheel R3 vertical force (N)
+EXPORT AY -0.005104954235 ! #31. Lateral acceleration, unit 1 (g)
+EXPORT AY_2 0.002980537753 ! #32. Lateral acceleration, unit 2 (g)
+EXPORT YO_2 65.30408376 ! #33. Y coordinate, unit 2 origin (m)
+EXPORT AVY_W_L1 -0.008033599394 ! #34. Pitch rate, wheel L1 (deg/s)
+EXPORT AVY_W_L2 -0.008027591171 ! #35. Pitch rate, wheel L2 (deg/s)
+EXPORT AVY_W_L3 -0.000951400752 ! #36. Pitch rate, wheel L3 (deg/s)
+EXPORT AVY_W_R1 -0.007963181734 ! #37. Pitch rate, wheel R1 (deg/s)
+EXPORT AVY_W_R2 -0.008027591171 ! #38. Pitch rate, wheel R2 (deg/s)
+EXPORT AVY_W_R3 -0.000951400752 ! #39. Pitch rate, wheel R3 (deg/s)
+EXPORT ROLL 0.01393156808 ! #40. Roll, unit 1 (deg)
+EXPORT AVX -0.04171802721 ! #41. Roll rate (body-fixed), unit 1 (deg/s)
+EXPORT ROLL_2 0.01334242701 ! #42. Roll, unit 2 (deg)
+EXPORT AVX_2 -0.03789295525 ! #43. Roll rate (body-fixed), unit 2 (deg/s)
+EXPORT STEER_SW -0.6416063603 ! #44. Steering wheel angle (deg)
+EXPORT BETA_2 0.4646280051 ! #45. Unit 2 slip angle (deg)
+EXPORT FY_H -51.13211427 ! #46. Hitch Y force on unit 2 (N)
+EXPORT STEER_L1 0.02331275665 ! #47. Wheel steer L1 (deg)
+EXPORT STEER_R1 0.1427798525 ! #48. Wheel steer R1 (deg)
+EXPORT YAW 119.4446169 ! #49. Yaw, unit 1 (deg)
+EXPORT XO  20.8842274 ! #50. X coordinate, unit 1 origin (m)
+EXPORT AVY_L1 74.20835923 ! #51. Wheel L1 spin (rpm)
+EXPORT AVY_R1 74.42833322 ! #52. Wheel R1 spin (rpm)
+EXPORT AVY_L2 74.20090459 ! #53. Wheel L2 spin (rpm)
+EXPORT AVY_R2 74.40401647 ! #54. Wheel R2 spin (rpm)
+EXPORT AVY_L3 74.07571007 ! #55. Wheel L3 spin (rpm)
+EXPORT AVY_R3 74.48134439 ! #56. Wheel R3 spin (rpm)
+EXPORT FZ_L1 20213.77897 ! #57. Wheel L1 vertical force (N)
+EXPORT FZ_R1 20063.31011 ! #58. Wheel R1 vertical force (N)
+EXPORT FZ_L2 19496.85658 ! #59. Wheel L2 vertical force (N)
+EXPORT FZ_R2 19440.81619 ! #60. Wheel R2 vertical force (N)
+EXPORT FZ_L3 21103.20681 ! #61. Wheel L3 vertical force (N)
+EXPORT FZ_R3 21291.39888 ! #62. Wheel R3 vertical force (N)
 
 
 END

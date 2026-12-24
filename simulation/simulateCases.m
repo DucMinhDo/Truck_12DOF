@@ -70,11 +70,9 @@ for selectedCase = cfg.cases(:).'
         Sim.Ini_Ws;
         Sim.Ini_Ws
     ];
-    if useTruckSim && cfg.massFactor~=1
-        % Only the predictor and controller use these parameters.
-        extraMass = (cfg.massFactor-1)*Trailer.M;
-        Trailer.M = Trailer.M + extraMass;
-        Trailer.m_s = Trailer.m_s + extraMass;
+    if useTruckSim && ~prescribed
+        assert(limit==1500 && plan.enforceHy && plan.method=="Proposed" && numel(plan.t)==301, ...
+            'Task 54 requires the proposed Section 5.2 trajectory.');
     end
     control_para;
     if ~prescribed && ~isempty(limit), PlannerDefaults.hyMax=limit; end
@@ -108,6 +106,9 @@ for selectedCase = cfg.cases(:).'
     end
     try
         configureTrackingModel(mdl,useTruckSim);
+        if useTruckSim && ~prescribed
+            section54Load(mdl,cfg,ref12.Time(end),Ctrl.Ts);
+        end
         if ismember(cfg.test,["noise","payload"])
             paperPerturb(mdl,cfg.test,Trailer,ref12.Time(end),Ctrl.Ts);
         end
