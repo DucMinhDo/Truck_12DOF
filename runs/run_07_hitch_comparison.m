@@ -1,5 +1,5 @@
 % Run directly or select task 7 in main.m. Does not overwrite paper plans.
-hyLimit = 3000;   % N. Try 2000 for a tighter bound.
+hyLimit = 1500;   % N, proposed planner only.
 intervals = 300;
 addpath(fileparts(fileparts(mfilename('fullpath'))));
 setup_paths;
@@ -7,6 +7,7 @@ if isempty(getenv('CASADI_MATLAB_PATH')) && isfolder('F:/Apps/Casadi')
     setenv('CASADI_MATLAB_PATH','F:/Apps/Casadi');
 end
 hitchResults = compareHitchPlans(hyLimit,intervals);
+saveSection52(hitchResults{1});
 
 function plans = compareHitchPlans(limit,N)
 setupCasadi;
@@ -19,25 +20,22 @@ s = linspace(0,road.totalLength,N+1);
 [~,~,~,k] = circularRoadReference(s,road);
 L = P.Trailer.Lr;
 d = P.Tractor.Lr-P.Tractor.Lw;
-refs = [atan((L-d)*k);
-        asin(L*k./hypot(1,d*k))-atan(d*k);
-        wangReference(s,road,L,d)];
-names = ["Proposed","Steady-state","Wang-based"];
-plans = cell(3,2);
-for j = 1:2
-    P.enforceHy = j==2;
-    for i = 1:3
-        P.gammaRef = refs(i,:);
-        if P.enforceHy, P.initialPlan = plans{i,1}; end
-        fprintf('\n%s, enforceHy = %d\n',names(i),P.enforceHy);
-        r = solveTruck12DynamicOCP(P,road);
-        assert(r.feasible,'Rejected %s, enforceHy=%d. %s',names(i),P.enforceHy,r.message);
-        r.gammaRef = P.gammaRef;
-        r.method = names(i);
-        plans{i,j} = r;
-    end
+refs = [atan((L-d)*k); wangReference(s,road,L,d)];
+names = ["Proposed","Wang-based"];
+plans = cell(2,1);
+for i = 1:2
+    P.enforceHy = i == 1;
+    P.gammaRef = refs(i,:);
+    fprintf('\n%s, enforceHy = %d\n',names(i),P.enforceHy);
+    r = solveTruck12DynamicOCP(P,road);
+    assert(r.feasible,'Rejected %s. %s',names(i),r.message);
+    r.gammaRef = P.gammaRef;
+    r.method = names(i);
+    plans{i} = r;
+    fprintf('Duration %.6f s, max X %.6f m\n',r.t(end),max(r.X(8,:)));
 end
-plotComparison(plans,limit);
+% Compare the optimized states directly, without a tracking controller.
+plotComparison(plans,limit,road);
 end
 
 function gamma = wangReference(s,road,L,d)
@@ -56,33 +54,46 @@ out = s>road.sArcEnd;
 gamma(out) = 2*atan(tan(arc.y(end)/2)*exp(-(s(out)-road.sArcEnd)/L));
 end
 
-function plotComparison(plans,limit)
-figure('Name','12-DOF hitch comparison','Color','w','Position',[80 80 1100 740]);
-tl = tiledlayout(2,1,'TileSpacing','compact');
-a = nexttile(tl); hold(a,'on'); grid(a,'on');
-b = nexttile(tl); hold(b,'on'); grid(b,'on');
-colors = [0 .36 .68; .82 .29 .04; .02 .52 .36];
+function plotComparison(plans,limit,road)
+colors = [0 .36 .68; .02 .48 .33];
 styles = {'-','--'};
-labels = ["unbounded",compose("%.2g kN",limit/1000)];
-for j = 1:2
-    for i = 1:3
-        r = plans{i,j};
-        opts = {'Color',colors(i,:),'LineStyle',styles{j},'LineWidth',1.6, ...
-            'DisplayName',r.method+" | "+labels(j)};
-        plot(a,r.t,rad2deg(r.X(5,:)),opts{:});
-        % Include the reaction evaluated at the mean state and input.
-        t = linspace(0,r.t(end),2*numel(r.t)-1);
-        force = zeros(size(t));
-        force(1:2:end) = r.H(2,:);
-        force(2:2:end) = r.Hmid(2,:);
-        plot(b,t,force/1000,opts{:});
+for key = ["angle","force","path"]
+    f = figure('Name',char("planning_"+key),'Color','w', ...
+        'Position',[80 80 680 255+300*(key=="path")]);
+    ax = axes(f);
+    hold(ax,'on'); grid(ax,'on'); box(ax,'on');
+    set(ax,'FontName','Times New Roman','FontSize',14);
+    if key=="path"
+        fill(ax,[road.xLeftPlot fliplr(road.xRightPlot)], ...
+            [road.yLeftPlot fliplr(road.yRightPlot)],[.91 .93 .95], ...
+            'EdgeColor','none','HandleVisibility','off');
+        plot(ax,road.xCenterPlot,road.yCenterPlot,':k','HandleVisibility','off');
+        axis(ax,'equal'); xlabel(ax,'X (m)'); ylabel(ax,'Y (m)');
+    else
+        xlabel(ax,'Time (s)'); xlim(ax,[0 26]);
+        if key=="angle"
+            ylabel(ax,'Hitch angle \gamma (deg)');
+        else
+            ylabel(ax,'Lateral hitch force H_y (kN)');
+            yline(ax,[-limit limit]/1000,':k','HandleVisibility','off');
+        end
     end
+    for i=1:2
+        r=plans{i};
+        switch key
+            case "path"
+                x=r.X(8,:); y=r.X(7,:);
+            case "angle"
+                x=r.t; y=rad2deg(r.X(5,:));
+            case "force"
+                x=linspace(0,r.t(end),2*numel(r.t)-1);
+                y=zeros(size(x));
+                y(1:2:end)=r.H(2,:)/1000;
+                y(2:2:end)=r.Hmid(2,:)/1000;
+        end
+        plot(ax,x,y,styles{i},'Color',colors(i,:),'LineWidth',1.7, ...
+            'DisplayName',r.method);
+    end
+    legend(ax,'Location','northoutside','Orientation','horizontal','Box','off');
 end
-yline(b,[-limit limit]/1000,':k','HandleVisibility','off');
-ylabel(a,'Hitch angle \gamma (deg)');
-ylabel(b,'Lateral hitch force H_y (kN)');
-xlabel(b,'Time (s)');
-linkaxes([a b],'x');
-lg = legend(a,'NumColumns',3,'Box','off');
-lg.Layout.Tile = 'north';
 end

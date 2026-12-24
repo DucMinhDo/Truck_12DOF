@@ -1,6 +1,22 @@
-function configureTrackingModel(mdl)
+function configureTrackingModel(mdl,useTruckSim)
 % Configure only the loaded copy. The caller closes it without saving.
-selectPaperPlant(mdl);
+if nargin<2 || ~useTruckSim
+    selectPaperPlant(mdl);
+else
+    assert(strcmp(get_param([mdl '/TRUCKSIM MODEL VALIDATION'],'Commented'),'off') && ...
+        strcmp(get_param([mdl '/Vehicle Dynamic Model'],'Commented'),'on'), ...
+        'Expected the saved TruckSim configuration.');
+    add_block('simulink/Sinks/To Workspace',[mdl '/Feedback states'], ...
+        'VariableName','tsFeedback','SaveFormat','Timeseries', ...
+        'MaxDataPoints','inf','SampleTime','Ctrl.Ts');
+    add_line(mdl,'Delay/1','Feedback states/1','autorouting','on');
+    ts=[mdl '/TRUCKSIM MODEL VALIDATION'];
+    assert(strcmp(get_param([ts '/Roll sign'],'Gain'),'-1'));
+    add_block('simulink/Sinks/To Workspace',[ts '/TruckSim loads'], ...
+        'VariableName','tsExtra','SaveFormat','Timeseries', ...
+        'MaxDataPoints','inf','SampleTime','Ctrl.Ts');
+    add_line(ts,'Split exports/2','TruckSim loads/1','autorouting','on');
+end
 ctrl=Simulink.ID.getFullName([mdl ':3536']);
 path=[ctrl '/Path_Tracking_SMC'];
 direct=[ctrl '/Direct_Steering'];

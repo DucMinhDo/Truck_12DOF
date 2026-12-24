@@ -5,7 +5,6 @@
 muPlant = mu_road;
 muController = muPlant;
 Motion.useDisturbance = 1;
-Motion.Roll.mode = 2;    % 0 passive, 1 damping, 2 nominal PD, 3 stronger PD
 % Disable only to study wheel-speed feedback without axle allocation.
 Alloc.enableBaseBrake = true;
 
@@ -187,21 +186,7 @@ Motion.Steer.deltaMax = 5.0*pi/180.0;
 Motion.Steer.tau = 0.01;
 
 % Active roll
-Motion.Roll.Kp = 80000;
-Motion.Roll.Kd = 65000;
-Motion.Roll.Mmax = 12000;
-Motion.Roll.rateMax = 60000;
-Motion.Roll.tau = 0.045;
-Motion.Roll.strongKp = 110000;
-Motion.Roll.strongKd = 80000;
-Motion.Roll.maxRate = 0.7;
-Motion.Roll.diagnosticLead = 0.10;
-Motion.Roll.lead = 0.075;
-Motion.Roll.angleDead = 0.0015;
-Motion.Roll.rateDead = 0.004;
-Motion.Roll.rateWeight = 0.055;
-Motion.Roll.activationStart = 0.0025;
-Motion.Roll.activationWidth = 0.009;
+Motion.Roll=rollSmcParameters();
 
 % Continuous longitudinal force filter
 Motion.Force.tauQuiet = 0.25;

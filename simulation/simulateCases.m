@@ -6,6 +6,7 @@ road_condition = cfg.road;
 dlc = dlcConfig();
 matchPlantFriction = cfg.test ~= "wet";
 validateCases(cfg);
+useTruckSim = isfield(cfg,'truckSim') && cfg.truckSim;
 for selectedCase = cfg.cases(:).'
     caseId = char(selectedCase);
     root = paths.references;
@@ -30,6 +31,10 @@ for selectedCase = cfg.cases(:).'
     else
         if scenario_id == 12
             planFile = hyFile;
+            if useTruckSim
+                planFile = fullfile(root,'section52_1500.mat');
+                assert(isfile(planFile),'Run task 7 to export the Section 5.2 reference.');
+            end
             if ~isfile(planFile)
                 planFile = fullfile(paths.paper, ...
                     sprintf('plan%d_300_0.mat',3*caseCfg.enforceHy));
@@ -65,6 +70,12 @@ for selectedCase = cfg.cases(:).'
         Sim.Ini_Ws;
         Sim.Ini_Ws
     ];
+    if useTruckSim && cfg.massFactor~=1
+        % Only the predictor and controller use these parameters.
+        extraMass = (cfg.massFactor-1)*Trailer.M;
+        Trailer.M = Trailer.M + extraMass;
+        Trailer.m_s = Trailer.m_s + extraMass;
+    end
     control_para;
     if ~prescribed && ~isempty(limit), PlannerDefaults.hyMax=limit; end
     Motion.Roll.mode = caseCfg.rollMode;
@@ -90,9 +101,13 @@ for selectedCase = cfg.cases(:).'
     ref15 = steeringReference(ref12,ref18,plan,Motion,Steering);
     mdl = 'Truck12DOF_Sim_DLC_Hitch';
     assert(~bdIsLoaded(mdl),'Close the loaded model before running main.m.');
-    load_system(mdl);
+    if useTruckSim && verLessThan('matlab','25.1')
+        loadTruckSimCopy(mdl);
+    else
+        load_system(mdl);
+    end
     try
-        configureTrackingModel(mdl);
+        configureTrackingModel(mdl,useTruckSim);
         if ismember(cfg.test,["noise","payload"])
             paperPerturb(mdl,cfg.test,Trailer,ref12.Time(end),Ctrl.Ts);
         end
@@ -103,6 +118,10 @@ for selectedCase = cfg.cases(:).'
     end
     close_system(mdl,0);
 
+    if useTruckSim
+        saveTruckSimRun(out,ref18,cfg,selectedCase,Ctrl.Ts);
+        continue
+    end
     capture_scenario;
     assert(abs(runData.t(end)-ref12.Time(end))<1.1*Ctrl.Ts && ...
         all(isfinite([runData.x runData.hy runData.ltr runData.eso]),'all'), ...
@@ -119,6 +138,15 @@ for selectedCase = cfg.cases(:).'
     if cfg.plot
         figs = plotTracking(runData,cfg.test+" | Case "+selectedCase);
     end
+end
+
+function loadTruckSimCopy(mdl)
+% R2025a SLX. Restore the session setting even if loading fails.
+old=get_param(0,'ErrorIfLoadNewModel');
+restore=onCleanup(@() set_param(0,'ErrorIfLoadNewModel',old));
+set_param(0,'ErrorIfLoadNewModel','off');
+load_system('Truck12DOF_Library');
+load_system(mdl);
 end
 
 function [ref12,ref18,plan,limit] = loadReference(file)

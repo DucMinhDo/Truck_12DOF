@@ -26,7 +26,7 @@ P.vMin = PlannerDefaults.vMin;
 P.rateMax = PlannerDefaults.steerRateMax;
 P.driveMax = PlannerDefaults.driveMax;
 P.brakeMax = PlannerDefaults.brakeMax;
-P.rollScale = Motion.Roll.Mmax;
+P.rollScale = 12000; % Preserve the offline OCP scaling (M_a = 0).
 P.solver = PlannerDefaults.solver;
 P.exportHyTolerance = PlannerDefaults.exportHyTolerance;
 end

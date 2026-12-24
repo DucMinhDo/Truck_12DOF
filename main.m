@@ -1,6 +1,7 @@
 % Select a stage. Edit its settings at the top of the matching runs/ script.
-task = 7;
-setenv('CASADI_MATLAB_PATH','F:/Apps/Casadi')
+close all; clear; clc;
+task = 54;
+setenv('CASADI_MATLAB_PATH','D:/Apps/Casadi')
 setup_paths;
 switch task
     case 1
@@ -17,6 +18,8 @@ switch task
         run_06_paper
     case 7
         run_07_hitch_comparison
+    case {53,54}
+        run_trucksim_paper
     otherwise
-        error('Choose task 1..7.');
+        error('Choose task 1..7, 53 (TruckSim DLC) or 54 (TruckSim tracking).');
 end
